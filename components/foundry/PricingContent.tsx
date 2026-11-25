@@ -106,12 +106,12 @@ const HIRE = [
     n: 'Founding',
     u: 'companies',
     l: 'Founding companies',
-    d: 'Awarded by application. Start with a useful task or supported responsibility. Forge is included; specialist tools and connections have an agreed scope. The founding term is held for as long as you hold the seat.',
+    d: 'Awarded by application. Start with a useful task or supported responsibility. Specialist tools and connections have an agreed scope. The founding term is held for as long as you hold the seat.',
     q: <a href="https://withsabina.ai/hire#founding">See current founding availability</a>,
   },
   {
-    n: '$1,500',
-    u: 'per month',
+    n: '$500',
+    u: 'per month · 60 days',
     l: 'What she costs',
     /* Historical policy, superseded for Sabina by Mark on October 22.
        ⛔ RULED 2026-09-15: pricing is CUSTOM TO EACH COMPANY, built from what the
@@ -122,8 +122,8 @@ const HIRE = [
        retired (rate disclosed at the job-description call, before the interview),
        and it is DEAD. ⛔ Do not restore it, and never a number, a range, or a
        "starting at" here. */
-    d: 'Sabina is $1,500/month with Forge included. Larger accounts receive custom pricing. Supported work, connections and specialist tools are confirmed in your written proposal.',
-    q: 'Custom pricing for larger accounts',
+    d: 'Sabina’s beta is $500/month for 60 days. Supported work, connections and specialist tools are confirmed in your written proposal.',
+    q: 'The beta starts with accounting firms and property managers',
   },
 ]
 
@@ -154,7 +154,7 @@ export default function PricingContent() {
             One service. <em>Tools available independently.</em>
           </>
         }
-        lead="Dominus Foundry operates Sabina, with Forge included. This page explains service scope and independent Forge tools; every proposal states the work and terms for your company."
+        lead="Dominus Foundry operates Sabina. This page explains service scope and independent Forge tools; every proposal states the work and terms for your company."
         meta={
           <>
             <span>
@@ -180,7 +180,7 @@ export default function PricingContent() {
               Sabina comes <em>with Forge.</em>
             </h2>
             <p className="tile-p">
-              Sabina is your company’s own managed private AI, with Forge included. Begin with the assessment, prepare for Meet Sabina and
+              Sabina is your company’s own managed private AI. Begin with the assessment, prepare for Meet Sabina and
               agree the written scope. Prefer moving the agreed work into Forge; assess a retained system’s API for the reads and updates
               the work needs. A business AI subscription may be sufficient for occasional drafting or analysis.
             </p>
@@ -221,7 +221,7 @@ export default function PricingContent() {
             </div>
             <div className="stack reveal">
               <p className="note">
-                A founding seat and a standing arrangement buy the same Sabina; Forge is included in each engagement.
+                A founding seat and a standing arrangement are the same Sabina.
                 Mark meets you to discuss the product and fit, and a written proposal follows. A business that also wants a tool from the
                 tool scope below is quoted for your company — product prices are not published on this page.
               </p>
@@ -292,7 +292,7 @@ export default function PricingContent() {
           <p className="eyebrow">Terms, plainly</p>
           <h2 className="h2" id="h-terms">A quote for your company.</h2>
           <p className="lead">
-            Sabina is $1,500/month with Forge included; larger accounts receive custom pricing. Standalone Forge products are custom quoted. The proposal confirms the responsibilities, products, services and terms for your company.
+            Sabina’s beta is $500/month for 60 days. Standalone Forge products are custom quoted. The proposal confirms the responsibilities, products, services and terms for your company.
           </p>
           <p className="lead">
             Standalone Forge tools have no public price list or bundle discounts. We scope those products with you and provide a quote for your circumstances.

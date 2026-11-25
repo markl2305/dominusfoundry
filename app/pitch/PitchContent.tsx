@@ -216,7 +216,7 @@ export default function PitchContent({ fontClass = '' }: { fontClass?: string })
           <article className="card sizing-card sizing-lead reveal">
             <p className="mk-pub">{OPP.label}</p>
             <p className="sz-v sz-v-lg num">{fmtBillions(tam.value, 1)}<span className="sz-u"> potential annual spend</span></p>
-            <p className="mk-s">{fmtInt(tam.firms)} U.S. employer firms with {MS.employeeMin}–{MS.employeeMax} employees in {MS.tamName} × {fmtUsd(annualPrice)} a year, the current standard price.</p>
+            <p className="mk-s">{fmtInt(tam.firms)} U.S. employer firms with {MS.employeeMin}–{MS.employeeMax} employees in {MS.tamName} × {fmtUsd(annualPrice)} a year, the forecast’s standard price (an assumption, not the current public price).</p>
             <p className="mk-s sz-limits">{OPP.limits}</p>
           </article>
           <div className="grid g2 sizing-grid">
@@ -241,7 +241,7 @@ export default function PitchContent({ fontClass = '' }: { fontClass?: string })
             <p><strong>Starting market.</strong> {MS.samLimit}</p>
             <p><strong>Plan.</strong> {MS.somLimit}</p>
             <p><strong>Plan sensitivity.</strong> The slower scenario gives {somSensitivity[0].gross} gross activations, ~{somSensitivity[0].active.toFixed(1)} active after churn and ~{fmtMillions(somSensitivity[0].arr)} ARR; the faster scenario {somSensitivity[1].gross}, ~{somSensitivity[1].active.toFixed(1)} and ~{fmtMillions(somSensitivity[1].arr)}. Gross activations count every start; active companies are net of assumed churn.</p>
-            <p><strong>Qualification, not a forecast.</strong> How many firms qualify is unmeasured. If half of the entry population qualified at the current price, the envelope would be {fmtUsd(samSensitivity[0].value)} a year; at a quarter, {fmtUsd(samSensitivity[1].value)}. No share of either population is assumed in the plan, and the company-scale illustration is not an acquisition forecast or valuation.</p>
+            <p><strong>Qualification, not a forecast.</strong> How many firms qualify is unmeasured. If half of the entry population qualified at the forecast price, the envelope would be {fmtUsd(samSensitivity[0].value)} a year; at a quarter, {fmtUsd(samSensitivity[1].value)}. No share of either population is assumed in the plan, and the company-scale illustration is not an acquisition forecast or valuation.</p>
           </More>
           <h3 className="h3 reveal">Independent market theses</h3>
           <div className="grid g2 market-grid">
@@ -339,7 +339,7 @@ export default function PitchContent({ fontClass = '' }: { fontClass?: string })
           <p>Suppose someone asks for a document by tomorrow. A useful workflow identifies the request, its owner and due date; checks the relevant record for completion; and prepares a follow-up if the evidence is missing. Completion needs supporting evidence, not merely a plausible reply.</p>
           <p>This describes a workflow to demonstrate within an agreed scope. The historical mailbox analyses below establish extraction results; they do not establish continuous monitoring, a polling frequency, automated closure or reminder delivery.</p>
         </More>
-        <p className="note reveal">The standard offer is $1,500/month with Forge included and no setup fee. Large accounts receive custom pricing. Supported work and connections are confirmed in the written proposal.</p>
+        <p className="note reveal">Sabina’s beta is $500/month for 60 days. Supported work and connections are confirmed in the written proposal.</p>
         <More summary="Why now" bodyClass="prose">
           <p>Useful models alone do not create useful company intelligence. A business also needs the right records, a way to retain what it learns, evaluations drawn from its work, and control over access and actions.</p>
           <p>The opportunity is to operate that whole service for businesses that do not want to assemble an AI department. Judge model and configuration changes against the company’s work while carrying its relevant knowledge forward.</p>
@@ -440,7 +440,7 @@ export default function PitchContent({ fontClass = '' }: { fontClass?: string })
             {[[String(som.gross), 'Gross activations by month ' + som.month, 'base scenario · every start counted'], ['~' + som.active.toFixed(1), 'Active companies after churn', 'base scenario · net of assumed churn'], ['~' + fmtMillions(som.arr), 'Company ARR in month ' + som.month, 'base scenario · not achieved revenue']].map(([v, l, f]) =>
               <div className="card figure" key={l}><span className="v num">{v}</span><span className="l">{l}</span><span className="f">{f}</span></div>)}
           </div>
-          <p className="note qualifier">Planning scenario dated {a.asOf} at the current {fmtUsd(a.standardMonthlyRevenue)}/month standard price, from the <a className="link" href="#economics">financial model</a>. The plan is not allocated by industry sector, so its professional-services mix is unverified.</p>
+          <p className="note qualifier">Planning scenario dated {a.asOf} at the forecast’s {fmtUsd(a.standardMonthlyRevenue)}/month standard price (an assumption, not the current public price), from the <a className="link" href="#economics">financial model</a>. The plan is not allocated by industry sector, so its professional-services mix is unverified.</p>
         </div>
         <p className="note reveal qualifier">The {BASE_GROSS_M18} activations are cumulative additions; {BASE_ACTIVE_M18} is the projected active customer base after churn. Neither is current traction or a capacity guarantee. The MSP split is the intended model, not a live program; there are no published partner terms, rates or dates.</p>
       </Chapter>
@@ -477,7 +477,7 @@ export default function PitchContent({ fontClass = '' }: { fontClass?: string })
       <Chapter id="economics" title={<>{RAISE.amount}. <em>{T.investment.title}</em></>} lead={T.investment.lead}>
         <div className="callout reveal"><p><strong>Stage.</strong> {T.investment.stage}</p></div>
         <p className="note reveal">The money pays for direct deployments, the people doing them — including {hires} — and running Sabina’s model on our own servers. The amounts are planning allowances with explicit assumptions.</p>
-        <p className="note reveal" id="planningPrice">Current standard offer: {usd(a.standardMonthlyRevenue)}/month with Forge included and no setup fee. Large accounts receive custom pricing. This forecast covers new standard-offer customers only; no custom-account premium is assumed.</p>
+        <p className="note reveal" id="planningPrice">Forecast assumption, not the current public price: {usd(a.standardMonthlyRevenue)}/month per new standard-offer customer. This forecast covers new standard-offer customers only; no custom-account premium is assumed.</p>
         <p className="note reveal">Existing signed founding agreements and their revenue are outside this projection. Their signed terms are unchanged.</p>
         <div className="figures" id="figures">
           {[[usd(target), 'Proposed financing target', `planning budget · ${p.asOf}`], [`${p.horizonMonths} months`, 'Operating horizon from financing close', 'no forecast receipts required by this budget'], [usd(reserve), 'Reserve after planned outflows', 'cash retained, not operating expense']].map(([v, l, f]) =>

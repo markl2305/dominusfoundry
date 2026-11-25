@@ -23,7 +23,7 @@ import "@/app/styles/pages/start.css";
 export const metadata = {
   title: "Start with Sabina — Dominus Foundry",
   description:
-    "Explore useful company AI or agreed ongoing work, with Forge included. Begin at Sabina’s assessment, or use this form for company, technical and referral enquiries.",
+    "Explore useful company AI or agreed ongoing work. Sabina’s beta is $500/month for 60 days. Begin at Sabina’s assessment, or use this form for company, technical and referral enquiries.",
 };
 
 const stuckPoints = [
@@ -42,7 +42,7 @@ export default function StartPage() {
         title="Start with the work your team needs help carrying."
         lead={
           <p className="lead">
-            Start Sabina’s assessment for useful company AI or ongoing work, with Forge included. This company form also welcomes technical, partnership and referral enquiries.
+            Start Sabina’s assessment for useful company AI or ongoing work. Sabina’s beta is $500/month for 60 days. The beta starts with accounting firms and property managers. This company form also welcomes technical, partnership and referral enquiries.
           </p>
         }
         actions={<Button href="https://withsabina.ai/evaluate">See Sabina work</Button>}

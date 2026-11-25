@@ -9,10 +9,10 @@ import '@/components/site/pages/pillars.css'
 import '@/app/styles/pages/qp-hero.css'
 import '@/app/styles/pages/sabina.css'
 export default function SabinaContent(){return <div className="qp pg-sabina-qp">
-<PageHero crest eyebrow="Sabina · your company's own AI" title={<>Your company’s AI.<br/><em>Built around your business.</em></>} lead="Sabina is your company’s own managed private AI, set up and operated by Foundry, with Forge included. Begin with company understanding, preparation or agreed ongoing work. Your company decides the information she may use and the actions that need approval." actions={<a className="btn btn-solid" href="https://withsabina.ai/evaluate">See Sabina work</a>}/>
+<PageHero crest eyebrow="Sabina · your company's own AI" title={<>Your company’s AI.<br/><em>Built around your business.</em></>} lead="Sabina is your company’s own managed private AI, set up and operated by Foundry. Sabina’s beta is $500/month for 60 days. The beta starts with accounting firms and property managers. Begin with company understanding, preparation or agreed ongoing work. Your company decides the information she may use and the actions that need approval." actions={<a className="btn btn-solid" href="https://withsabina.ai/evaluate">See Sabina work</a>}/>
 <Sec id="meet" name="Meet Sabina" eyebrow="Meet Sabina" title={<>Your business.<br/>Your context.<br/><em>Your authority.</em></>}>
 <div className="grid g3 three">
-<Tile i={0} k="01" t="Your business."><p className="tile-p">The introduction shows the idea behind Sabina: a familiar presence backed by your company’s knowledge. Forge comes with Sabina. We prefer to move the agreed work into Forge; retaining another system requires an assessed API connection for the reads and updates needed.</p></Tile>
+<Tile i={0} k="01" t="Your business."><p className="tile-p">The introduction shows the idea behind Sabina: a familiar presence backed by your company’s knowledge. The agreed work lives in a company workspace; retaining another system requires an assessed connection for the reads and updates needed.</p></Tile>
 <Tile i={1} k="02" t="Your context."><p className="tile-p">Useful company knowledge carries forward. What your team teaches Sabina, the corrections it makes, and the context gathered through authorized work can inform the next conversation, handoff, and responsibility.</p></Tile>
 <Tile i={2} k="03" t="Your authority."><p className="tile-p">Her understanding can grow; her authority continues to come from the permissions your company grants.</p></Tile>
 </div>
