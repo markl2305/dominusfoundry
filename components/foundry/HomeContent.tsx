@@ -131,7 +131,7 @@ export default function HomeContent() {
           <article className="card reveal path-card" style={{ '--i': 1 } as CSSProperties}>
             <h3 className="h3">Forge</h3>
             <p className="tile-p">
-              Forge comes with Sabina and is also available independently. It gives your team a workspace
+              Forge is available independently. It gives your team a workspace
               and the structured records the agreed work needs. Specialist tools and connections have
               their own scopes; Forge is in paid use at All Weather Roofing, where Sabina has not yet onboarded.
             </p>

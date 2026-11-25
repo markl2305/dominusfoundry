@@ -171,13 +171,13 @@ export default function PricingContent() {
         id="structure"
         name="Two doors"
         center
-        lead="Forge comes with Sabina. A company can also use Forge tools independently. The written proposal identifies records, connections, specialist tools and responsibilities; inclusion does not make every tool or workflow available."
+        lead="Sabina is one way in. A company can also use Forge tools independently. The written proposal identifies records, connections, specialist tools and responsibilities; inclusion does not make every tool or workflow available."
       >
         <div className="grid g2 doors">
           <article className="card door reveal" style={{ '--i': 0 } as CSSProperties}>
             <p className="tile-k">The first way</p>
             <h2 className="h2">
-              Sabina comes <em>with Forge.</em>
+              Sabina, <em>run for your company.</em>
             </h2>
             <p className="tile-p">
               Sabina is your company’s own managed private AI. Begin with the assessment, prepare for Meet Sabina and
@@ -241,7 +241,7 @@ export default function PricingContent() {
           <div className="sec-head reveal">
             <p className="eyebrow">The second way · the tools</p>
             <p className="lead">
-              For an operator who wants Forge independently. The Sabina service includes Forge; it is not priced by adding tools from
+              For an operator who wants Forge independently. The Sabina service is not priced by adding tools from
               this reference list.
             </p>
           </div>
