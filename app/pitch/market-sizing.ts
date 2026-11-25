@@ -37,7 +37,7 @@ export const somSensitivity = [lastMonth('slower'), lastMonth('faster')]
 export const samSensitivity = [0.5, 0.25].map((share) => ({ share, firms: M.samFirms * share, value: M.samFirms * share * annualPrice }))
 
 /* Company-scale illustration (Mark, 6 Nov 2026): how many active companies at the
-   current standard price would represent $100M ARR. The $100M is an illustrative
+   forecast price assumption would represent $100M ARR. The $100M is an illustrative
    scale marker, not a forecast, target or valuation, and not a plan input. */
 export const illustrativeArr = 100_000_000
 export const companiesForIllustration = Math.ceil(illustrativeArr / annualPrice)

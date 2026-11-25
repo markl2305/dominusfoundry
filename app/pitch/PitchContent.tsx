@@ -211,7 +211,7 @@ export default function PitchContent({ fontClass = '' }: { fontClass?: string })
           <div className="ch-body">
           {/* Market framing (Mark, 6 Nov 2026): the broader U.S. case leads; the professional-
               services entry case and the company-scale illustration support it. Figures come
-              from market-sizing.ts (2022 Census firm counts x the current standard price). The
+              from market-sizing.ts (2022 Census firm counts x the forecast price assumption). The
               18-month operating scenario is shown in the plan chapter, not as a market figure. */}
           <article className="card sizing-card sizing-lead reveal">
             <p className="mk-pub">{OPP.label}</p>

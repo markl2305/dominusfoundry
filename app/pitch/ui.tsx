@@ -566,7 +566,7 @@ export function IncomeCase() {
   const m = sel.months[month - 1]
   const tablePts = [6, 12, 18].map((mm) => sel.months[mm - 1])
   const desc = sel.id === 'base'
-    ? `${sel.description} The model applies ${a.monthlyChurn * 100}% monthly customer churn, half-month service revenue for new activations and collections one month after revenue is earned. New standard-offer companies are modeled at ${usd(a.standardMonthlyRevenue)}/month with no setup fee. Existing agreements and their revenue are excluded without repricing; no custom-account premium is assumed. Gross activations and active companies after churn are reported separately.`
+    ? `${sel.description} The model applies ${a.monthlyChurn * 100}% monthly customer churn, half-month service revenue for new activations and collections one month after revenue is earned. New standard-offer companies are modeled at a forecast price assumption of ${usd(a.standardMonthlyRevenue)}/month with no setup fee (an assumption, not the current public price). Existing agreements and their revenue are excluded without repricing; no custom-account premium is assumed. Gross activations and active companies after churn are reported separately.`
     : `${sel.label}: ${sel.description} Same churn, collection timing, revenue assumptions and fixed spending schedule as the base planning case, plus any delivery staff its activation pace needs.`
   return <>
     <div className="income-tools">
