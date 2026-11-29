@@ -2,6 +2,7 @@
 // - script 'unsafe-inline': app/layout.tsx's inline theme/consent scripts and Next's own inline flight data.
 // - style 'unsafe-inline': React style attributes. withsabina.ai: the Ask Sabina widget (script, CSS, image, relay).
 // - Google hosts: GA4 and its linked cookieless Ads measurement, loaded by public/consent/consent.js.
+// microphone=(self): the widget runs in this origin and its voice button records here.
 // next/font is self-hosted and every form posts to this origin's /api routes, so neither needs another host.
 const CSP = [
   "default-src 'self'",
@@ -24,7 +25,7 @@ const SECURITY_HEADERS = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "DENY" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(self), geolocation=()" },
   { key: "Content-Security-Policy", value: CSP },
 ]
 
