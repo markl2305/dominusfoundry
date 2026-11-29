@@ -1,5 +1,38 @@
+// Browser security headers for every route (2026-11-28). The CSP lists what the pages load:
+// - script 'unsafe-inline': app/layout.tsx's inline theme/consent scripts and Next's own inline flight data.
+// - style 'unsafe-inline': React style attributes. withsabina.ai: the Ask Sabina widget (script, CSS, image, relay).
+// - Google hosts: GA4 and its linked cookieless Ads measurement, loaded by public/consent/consent.js.
+// next/font is self-hosted and every form posts to this origin's /api routes, so neither needs another host.
+const CSP = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' https://withsabina.ai https://www.googletagmanager.com",
+  "style-src 'self' 'unsafe-inline' https://withsabina.ai",
+  "img-src 'self' data: https://withsabina.ai https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://www.google.com https://google.com https://*.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com https://ade.googlesyndication.com https://www.googleadservices.com https://adservice.google.com",
+  "font-src 'self'",
+  "media-src 'self'",
+  "connect-src 'self' https://withsabina.ai https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://www.google.com https://google.com https://*.g.doubleclick.net https://ad.doubleclick.net https://pagead2.googlesyndication.com https://ade.googlesyndication.com https://www.googleadservices.com https://adservice.google.com",
+  "frame-src https://www.googletagmanager.com https://td.doubleclick.net",
+  "manifest-src 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+  "base-uri 'self'",
+  "object-src 'none'",
+].join("; ")
+
+const SECURITY_HEADERS = [
+  { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "X-Frame-Options", value: "DENY" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+  { key: "Content-Security-Policy", value: CSP },
+]
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  async headers() {
+    return [{ source: "/:path*", headers: SECURITY_HEADERS }]
+  },
   async redirects() {
     return [
       // Historical questionnaire carries retired commercial terms. Its exact
