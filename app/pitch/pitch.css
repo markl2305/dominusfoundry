@@ -179,13 +179,13 @@ html:has(.dfp) { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--
   transition: transform 160ms var(--ease-out), background-color 200ms ease, border-color 200ms ease, color 200ms ease;
 }
 .dfp .btn:active { transform: scale(0.97); }
-.dfp .btn-solid { background: var(--copper); color: var(--on-accent); }
-html[data-df-theme="light"] .dfp .btn-solid:not(.on-dark .btn-solid):not(.nav-cta) { background: var(--ink); color: var(--panel); }
+.dfp .btn-solid { background: #FF5230; color: #14201F; }
+html[data-df-theme="light"] .dfp .btn-solid:not(.on-dark .btn-solid):not(.nav-cta) { background: #FF5230; color: #14201F; }
 .dfp .btn-ghost { border-color: var(--hair-2); color: var(--ink); background: color-mix(in srgb, var(--panel) 40%, transparent); }
 .dfp .btn .arr { transition: transform 200ms var(--ease-out); }
 @media (hover: hover) and (pointer: fine) {
-  .dfp .btn-solid:hover { background: var(--copper-hi); }
-  html[data-df-theme="light"] .dfp .btn-solid:not(.on-dark .btn-solid):not(.nav-cta):hover { background: var(--ink-2); }
+  .dfp .btn-solid:hover { background: #FF6F50; }
+  html[data-df-theme="light"] .dfp .btn-solid:not(.on-dark .btn-solid):not(.nav-cta):hover { background: #FF6F50; }
   .dfp .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
   .dfp .btn:hover .arr { transform: translateX(3px); }
 }

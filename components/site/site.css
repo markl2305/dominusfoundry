@@ -240,15 +240,15 @@ body:has(.dfs) { background: transparent; color: inherit; }
   transition: transform 160ms var(--ease-out), background-color 200ms ease, border-color 200ms ease, color 200ms ease;
 }
 .dfs .btn:active { transform: scale(0.97); }
-.dfs .btn-solid { background: var(--copper); color: var(--on-accent); }
-html[data-df-theme="light"] .dfs .btn-solid:not(.on-dark .btn-solid):not(.nav-cta) { background: var(--ink); color: var(--panel); }
+.dfs .btn-solid { background: #FF5230; color: #14201F; }
+html[data-df-theme="light"] .dfs .btn-solid:not(.on-dark .btn-solid):not(.nav-cta) { background: #FF5230; color: #14201F; }
 .dfs .btn-ghost { border-color: var(--hair-2); color: var(--ink); background: color-mix(in srgb, var(--panel) 40%, transparent); }
 .dfs .btn-sm { min-height: 40px; padding: 0 16px; font-size: 0.875rem; }
 .dfs .btn .arr { transition: transform 200ms var(--ease-out); }
 .dfs .btn[disabled], .dfs .btn[aria-disabled="true"] { opacity: .5; pointer-events: none; }
 @media (hover: hover) and (pointer: fine) {
-  .dfs .btn-solid:hover { background: var(--copper-hi); }
-  html[data-df-theme="light"] .dfs .btn-solid:not(.on-dark .btn-solid):not(.nav-cta):hover { background: var(--ink-2); }
+  .dfs .btn-solid:hover { background: #FF6F50; }
+  html[data-df-theme="light"] .dfs .btn-solid:not(.on-dark .btn-solid):not(.nav-cta):hover { background: #FF6F50; }
   .dfs .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
   .dfs .btn:hover .arr { transform: translateX(3px); }
 }
@@ -441,7 +441,11 @@ body:has([data-consent-bar]:not([data-consent-reopened])) :is(.dfs, .dfp) .menu-
 :is(.dfs, .dfp) .menu-panel a:active { background: var(--panel-2); }
 @media (hover: hover) and (pointer: fine) { :is(.dfs, .dfp) .menu-panel a:hover { background: var(--panel-2); color: var(--ink); } }
 :is(.dfs, .dfp) .menu-panel .menu-sep { height: 1px; background: var(--hair); margin: 6px 10px; }
-:is(.dfs, .dfp) .menu-panel .menu-cta { justify-content: center; margin-top: 6px; background: var(--copper); color: var(--on-accent); font-weight: 600; border-radius: 999px; }
+:is(.dfs, .dfp) .menu-panel .menu-cta { justify-content: center; margin-top: 6px; background: #FF5230; color: #14201F; border-color: #FF5230; font-weight: 600; border-radius: 999px; }
+/* ctaship 2026-11-29: the menu CTA keeps its accent on hover; main site (not /pitch) light menu is white on a deeper vermilion */
+html body :is(.dfs, .dfp) .menu-panel a.menu-cta:hover { background: #FF6F50; color: #14201F; border-color: #FF6F50; }
+html[data-df-theme="light"] body .dfs .menu-panel a.menu-cta,
+html[data-df-theme="light"] body .dfs .menu-panel a.menu-cta:hover { background: #D9381A; color: #FFFFFF; border-color: #D9381A; }
 :is(.dfs, .dfp) .menu-panel .ext { font: 400 0.875rem/1 var(--mono); color: var(--ink-3); }
 /* the /pitch nav: the menu sits beside the theme control at every width */
 .dfp .menu > summary .lbl { display: none; }
