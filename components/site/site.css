@@ -241,7 +241,9 @@ body:has(.dfs) { background: transparent; color: inherit; }
 }
 .dfs .btn:active { transform: scale(0.97); }
 .dfs .btn-solid { background: #FF5230; color: #14201F; }
+/* ctaship fix1 (Mark 2026-11-30, df-light): light inner pages use the approved light-menu pair; home, dark surfaces and /pitch keep vermilion */
 html[data-df-theme="light"] .dfs .btn-solid:not(.on-dark .btn-solid):not(.nav-cta) { background: #FF5230; color: #14201F; }
+html[data-df-theme="light"] .dfs:not(:has(.pg-home)) .btn-solid:not(.on-dark .btn-solid):not(.nav-cta) { background: #D9381A; color: #FFFFFF; }
 .dfs .btn-ghost { border-color: var(--hair-2); color: var(--ink); background: color-mix(in srgb, var(--panel) 40%, transparent); }
 .dfs .btn-sm { min-height: 40px; padding: 0 16px; font-size: 0.875rem; }
 .dfs .btn .arr { transition: transform 200ms var(--ease-out); }
@@ -249,6 +251,7 @@ html[data-df-theme="light"] .dfs .btn-solid:not(.on-dark .btn-solid):not(.nav-ct
 @media (hover: hover) and (pointer: fine) {
   .dfs .btn-solid:hover { background: #FF6F50; }
   html[data-df-theme="light"] .dfs .btn-solid:not(.on-dark .btn-solid):not(.nav-cta):hover { background: #FF6F50; }
+  html[data-df-theme="light"] .dfs:not(:has(.pg-home)) .btn-solid:not(.on-dark .btn-solid):not(.nav-cta):hover { background: #D9381A; color: #FFFFFF; }
   .dfs .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
   .dfs .btn:hover .arr { transform: translateX(3px); }
 }

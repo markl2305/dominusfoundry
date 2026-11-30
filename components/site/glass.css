@@ -221,6 +221,7 @@ html body :is(.dfs, .dfp) .btn-solid::before {
   content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
   background: linear-gradient(180deg, var(--g-btn-sheen, var(--g-sheen)), transparent 58%);
 }
+html[data-df-theme="light"] body .dfs:not(:has(.pg-home)) .btn-solid:not(.on-dark .btn-solid):not(.nav-cta) { border-color: #D9381A; }
 /* light mode's primaries carry light text on a deep fill: a fainter sheen keeps that text's contrast (measured 4.49 → pass) */
 html[data-df-theme="light"] body :is(.dfs, .dfp) { --g-btn-sheen: rgb(255 255 255 / .05); }
 html[data-df-theme="light"] body :is(.dfs, .dfp) .on-dark, html[data-df-theme="light"] body .dfs .nav:not(.solid) { --g-btn-sheen: var(--g-sheen); }
