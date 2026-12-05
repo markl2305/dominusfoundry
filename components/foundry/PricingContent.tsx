@@ -229,7 +229,7 @@ export default function PricingContent() {
             </div>
             <div className="actions reveal">
               <a className="btn btn-solid" href="https://withsabina.ai/evaluate" target="_blank" rel="noopener">
-                See Sabina work <span className="arr">→</span>
+                See how Sabina might fit for you <span className="arr">→</span>
               </a>
             </div>
           </div>

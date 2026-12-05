@@ -26,6 +26,7 @@
    component; the product relationships (Sabina, Forge, Hyperion, DominusOS)
    are stated in the cards and the authority band.
    Site-entry CTA = "See Sabina work" → hiresabina.ai/evaluate (brief ruling 3).
+   2026-12-05 (Mark, all-10 fixes): the site-entry CTA reads "See how Sabina might fit for you" (Mark 2026-11-24); "See Sabina work" is kept only for work examples and the film.
 
    2026-10-14 (ORDER B, site-wide /pitch language): structure only, copy
    verbatim. The hero is the shared PageHero (crest, centred, tall); sections use
@@ -79,7 +80,7 @@ export default function HomeContent() {
         </>}
         lead="Dominus Foundry builds and operates Sabina, your company’s own managed private AI. Sabina’s beta is $500/month for 60 days. The beta starts with accounting firms and property managers. Start with a question, a useful draft or ongoing work. Agree the information she may use, the responsibilities she should help carry and the actions that need approval."
         actions={<>
-          <a className="btn btn-solid" href="https://withsabina.ai/evaluate">See Sabina work {Icon.arr}</a>
+          <a className="btn btn-solid" href="https://withsabina.ai/evaluate">See how Sabina might fit for you {Icon.arr}</a>
           <a className="btn btn-ghost" href="/pitch">Read the investor case {Icon.arr}</a>
         </>}
       >
@@ -104,7 +105,7 @@ export default function HomeContent() {
               Foundry configures, deploys, and operates Sabina for your company. Your team teaches her the
               business and decides what she may handle. Move the agreed work into a company workspace, or assess whether a retained system supports the necessary reads and updates.
             </p>
-            <a className="more-link" href="https://withsabina.ai/evaluate">See Sabina work</a>
+            <a className="more-link" href="https://withsabina.ai/evaluate">See how Sabina might fit for you</a>
           </div>
         </div>
       </section>
@@ -126,7 +127,7 @@ export default function HomeContent() {
               understanding, useful preparation or ongoing work. Agree the sources, supported
               responsibility and authority before putting each workflow into use.
             </p>
-            <a className="more-link" href="https://withsabina.ai/evaluate">See Sabina work</a>
+            <a className="more-link" href="https://withsabina.ai/evaluate">See how Sabina might fit for you</a>
           </article>
           <article className="card reveal path-card" style={{ '--i': 1 } as CSSProperties}>
             <h3 className="h3">Forge</h3>
@@ -270,7 +271,7 @@ export default function HomeContent() {
         lead="Start with a short operational assessment of your business."
         actions={
           <>
-            <a className="btn btn-solid" href="https://withsabina.ai/evaluate">See Sabina work {Icon.arr}</a>
+            <a className="btn btn-solid" href="https://withsabina.ai/evaluate">See how Sabina might fit for you {Icon.arr}</a>
             <a className="btn btn-ghost" href="mailto:foundry@dominusfoundry.com">Contact the team {Icon.arr}</a>
           </>
         }

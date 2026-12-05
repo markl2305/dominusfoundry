@@ -9,7 +9,7 @@ import '@/components/site/pages/pillars.css'
 import '@/app/styles/pages/qp-hero.css'
 import '@/app/styles/pages/sabina.css'
 export default function SabinaContent(){return <div className="qp pg-sabina-qp">
-<PageHero crest eyebrow="Sabina · your company's own AI" title={<>Your company’s AI.<br/><em>Built around your business.</em></>} lead="Sabina is your company’s own managed private AI, set up and operated by Foundry. Sabina’s beta is $500/month for 60 days. The beta starts with accounting firms and property managers. Begin with company understanding, preparation or agreed ongoing work. Your company decides the information she may use and the actions that need approval." actions={<a className="btn btn-solid" href="https://withsabina.ai/evaluate">See Sabina work</a>}/>
+<PageHero crest eyebrow="Sabina · your company's own AI" title={<>Your company’s AI.<br/><em>Built around your business.</em></>} lead="Sabina is your company’s own managed private AI, set up and operated by Foundry. Sabina’s beta is $500/month for 60 days. The beta starts with accounting firms and property managers. Begin with company understanding, preparation or agreed ongoing work. Your company decides the information she may use and the actions that need approval." actions={<a className="btn btn-solid" href="https://withsabina.ai/evaluate">See how Sabina might fit for you</a>}/>
 <Sec id="meet" name="Meet Sabina" eyebrow="Meet Sabina" title={<>Your business.<br/>Your context.<br/><em>Your authority.</em></>}>
 <div className="grid g3 three">
 <Tile i={0} k="01" t="Your business."><p className="tile-p">The introduction shows the idea behind Sabina: a familiar presence backed by your company’s knowledge. The agreed work lives in a company workspace; retaining another system requires an assessed connection for the reads and updates needed.</p></Tile>
@@ -22,7 +22,7 @@ export default function SabinaContent(){return <div className="qp pg-sabina-qp">
 <div className="card handoff reveal" style={{ '--i': 1 } as CSSProperties}>
 <p className="tile-k">withsabina.ai</p>
 <p className="handoff-t">Start with a short operational assessment of your business.</p>
-<div className="actions"><a className="btn btn-solid" href="https://withsabina.ai/evaluate">See Sabina work <span className="arr" aria-hidden="true">→</span></a></div>
+<div className="actions"><a className="btn btn-solid" href="https://withsabina.ai/evaluate">See how Sabina might fit for you <span className="arr" aria-hidden="true">→</span></a></div>
 </div>
 </div></section>
 <ClosingCta title={<>Decide what she can <em>do for you.</em></>} lead="Learn how we think about permissions, oversight, and the record of completed work." actions={<a className="btn btn-solid" href="/governance">Explore governance →</a>}/>

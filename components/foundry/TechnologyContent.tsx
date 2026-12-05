@@ -31,7 +31,7 @@ const FILINGS = ['provisionals', 'nonprovisional', 'nonprovisional-2']
 const st = (i: number) => ({ '--i': i } as CSSProperties)
 
 export default function TechnologyContent(){return <div className="qp pg-technology-qp">
-<PageHero crest eyebrow="Technology · The system behind Sabina" title={<>One trained core.<br/><em>AI shaped around each company.</em></>} lead="Sabina runs on a core model trained and operated by Foundry. Our proprietary memory and teaching systems shape that foundation around your company, while your permissions define what she may do." actions={<><a className="btn btn-solid" href="https://withsabina.ai/evaluate">See Sabina work</a><a className="btn btn-ghost" href="/governance">Explore governance →</a></>}/>
+<PageHero crest eyebrow="Technology · The system behind Sabina" title={<>One trained core.<br/><em>AI shaped around each company.</em></>} lead="Sabina runs on a core model trained and operated by Foundry. Our proprietary memory and teaching systems shape that foundation around your company, while your permissions define what she may do." actions={<><a className="btn btn-solid" href="https://withsabina.ai/evaluate">See how Sabina might fit for you</a><a className="btn btn-ghost" href="/governance">Explore governance →</a></>}/>
 
 <Sec id="layers" name="Four layers" eyebrow="Four layers · reusable platform and private company state">
 <LayerStack layers={layers}/>

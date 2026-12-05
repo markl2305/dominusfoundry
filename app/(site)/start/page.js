@@ -45,7 +45,7 @@ export default function StartPage() {
             Start Sabina’s assessment for useful company AI or ongoing work. Sabina’s beta is $500/month for 60 days. The beta starts with accounting firms and property managers. This company form also welcomes technical, partnership and referral enquiries.
           </p>
         }
-        actions={<Button href="https://withsabina.ai/evaluate">See Sabina work</Button>}
+        actions={<Button href="https://withsabina.ai/evaluate">See how Sabina might fit for you</Button>}
       />
 
       <section className="section" id="stuck" data-name="Where work gets stuck" aria-labelledby="h-stuck">
