@@ -84,7 +84,7 @@ export default function HomeContent() {
           <a className="btn btn-ghost" href="/pitch">Read the investor case {Icon.arr}</a>
         </>}
       >
-        <a className="hero-note" href="https://withsabina.ai/evaluate">Start with a short operational assessment of your business. <span className="arr" aria-hidden="true">→</span></a>
+        <a className="hero-note" href="https://withsabina.ai/evaluate">Start with a three-minute assessment of your firm. <span className="arr" aria-hidden="true">→</span></a>
       </PageHero>
 
       <section className="section" id="how" aria-labelledby="h-how">
@@ -99,7 +99,7 @@ export default function HomeContent() {
             <p>
               We combine a core model trained by Foundry with proprietary memory, company teaching, and
               defined authority. Each business gets a system shaped around its own operations, while Foundry
-              manages the underlying platform and its continued development.
+              manages the system behind her and its continued development.
             </p>
             <p>
               Foundry configures, deploys, and operates Sabina for your company. Your team teaches her the
@@ -117,7 +117,7 @@ export default function HomeContent() {
       <Section
         id="builds"
         eyebrow="What Dominus Foundry builds"
-        title={<>Your company’s AI. Her platform. <em>A specialist tool.</em></>}
+        title={<>Your company’s AI. Her workspace. <em>A specialist tool.</em></>}
       >
         <div className="grid g2">
           <article className="card reveal path-card" style={{ '--i': 0 } as CSSProperties}>
@@ -268,7 +268,7 @@ export default function HomeContent() {
       <ClosingCta
         eyebrow="Customers · Investors · Partners"
         title={<>Let’s talk about <em>your company.</em></>}
-        lead="Start with a short operational assessment of your business."
+        lead="Start with a three-minute assessment of your firm."
         actions={
           <>
             <a className="btn btn-solid" href="https://withsabina.ai/evaluate">See how Sabina might fit for you {Icon.arr}</a>

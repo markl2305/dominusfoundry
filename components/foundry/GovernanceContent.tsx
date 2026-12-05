@@ -25,5 +25,5 @@ export default function GovernanceContent(){return <div className="qp pg-governa
 <RuleLedger/>
 <p className="fine qualifier">The examples are illustrative rules, not a demonstration of a live permission service. Foundry operates the agreed service. Confirm the supported workflow, approval path and failure handling for your company; this illustration is not production evidence.</p>
 </Sec>
-<ClosingCta title={<>Start with one <em>responsibility.</em></>} lead="Start with a short operational assessment of your business." actions={<><a className="btn btn-solid" href="https://withsabina.ai/evaluate">See how Sabina might fit for you</a><a className="btn btn-ghost" href="mailto:foundry@dominusfoundry.com">Contact the team →</a></>}/>
+<ClosingCta title={<>Start with one <em>responsibility.</em></>} lead="Start with a three-minute assessment of your firm." actions={<><a className="btn btn-solid" href="https://withsabina.ai/evaluate">See how Sabina might fit for you</a><a className="btn btn-ghost" href="mailto:foundry@dominusfoundry.com">Contact the team →</a></>}/>
 </div>}

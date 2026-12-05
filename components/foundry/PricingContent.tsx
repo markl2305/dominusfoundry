@@ -140,7 +140,7 @@ const LINES = [
 ]
 
 const EXAMPLES = [
-  { k: 'Explore Sabina', v: 'Start with a short operational assessment of your business. Then Mark meets you to discuss the product and fit, and a written proposal follows.' },
+  { k: 'Explore Sabina', v: 'Start with a three-minute assessment of your firm. Then Mark meets you to discuss the product and fit, and a written proposal follows.' },
   { k: 'Run Forge tools', v: 'We scope the products and services your company needs and provide a custom quote.' },
 ]
 
@@ -225,7 +225,7 @@ export default function PricingContent() {
                 Mark meets you to discuss the product and fit, and a written proposal follows. A business that also wants a tool from the
                 tool scope below is quoted for your company — product prices are not published on this page.
               </p>
-              <p className="note">Start with a short operational assessment of your business.</p>
+              <p className="note">Start with a three-minute assessment of your firm.</p>
             </div>
             <div className="actions reveal">
               <a className="btn btn-solid" href="https://withsabina.ai/evaluate" target="_blank" rel="noopener">

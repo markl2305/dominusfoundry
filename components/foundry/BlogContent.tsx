@@ -125,7 +125,7 @@ export default function BlogContent() {
 
       <section className="section" id="notes" data-name="Notes">
         <div className="wrap">
-          <p className="note reveal blog-start">Start with a short operational assessment of your business.</p>
+          <p className="note reveal blog-start">Start with a three-minute assessment of your firm.</p>
 
           <article className="notes-block" id="sequoia-editorial" aria-labelledby="h-sequoia-editorial">
             <div className="sec-head reveal">
@@ -178,7 +178,7 @@ export default function BlogContent() {
             Built in public, <em>on the record</em>.
           </>
         }
-        lead="We write about the systems we're building and the principles behind them. Start with a short operational assessment of your business."
+        lead="We write about the systems we're building and the principles behind them. Start with a three-minute assessment of your firm."
         actions={
           <>
             <a className="btn btn-solid" href="mailto:foundry@dominusfoundry.com">

@@ -21,7 +21,7 @@ export default function SabinaContent(){return <div className="qp pg-sabina-qp">
 <figure className="film reveal"><div className="film-frame"><video controls playsInline preload="none" poster="/video/sabina-emblem.webp" aria-label="Sabina introduction"><source src="/video/sabina-introduction.mp4?v=20261002-company-ai-4f0be009" type="video/mp4"/><track kind="captions" src="/video/sabina-introduction.vtt?v=20261002-company-ai-4f0be009" srcLang="en" label="English"/><a href="/video/sabina-introduction.mp4?v=20261002-company-ai-4f0be009">Download the introduction</a></video></div><figcaption>Meet Sabina · 1 min 14 sec · Sound on. The film illustrates the approach; payment examples and pattern discovery are not proof of available workflows. Confirm supported responsibilities in your proposal.</figcaption></figure>
 <div className="card handoff reveal" style={{ '--i': 1 } as CSSProperties}>
 <p className="tile-k">withsabina.ai</p>
-<p className="handoff-t">Start with a short operational assessment of your business.</p>
+<p className="handoff-t">Start with a three-minute assessment of your firm.</p>
 <div className="actions"><a className="btn btn-solid" href="https://withsabina.ai/evaluate">See how Sabina might fit for you <span className="arr" aria-hidden="true">→</span></a></div>
 </div>
 </div></section>
