@@ -113,7 +113,7 @@ function Nav({ variant, pathname }: { variant: ShellVariant; pathname: string | 
     {/* 1em wide and invisible: its size changes when the text size does, which re-runs the fit check */}
     <span ref={probeRef} aria-hidden="true" style={{ position: 'absolute', width: '1em', height: 0, overflow: 'hidden', visibility: 'hidden', pointerEvents: 'none' }} />
     <div className="wrap nav-in">
-      <a className="brand" href="/" aria-label="Dominus Foundry home">
+      <a className="brand" href="/" aria-label="DOMINUS FOUNDRY FIDE ET FAMILIA — Home">
         {/* eslint-disable-next-line @next/next/no-img-element -- same crest file the site already serves */}
         <img src="/brand/crest-full.png" alt="" width="27" height="30" />
         <span className="brand-text"><span className="brand-name">DOMINUS FOUNDRY</span><span className="brand-motto">FIDE ET FAMILIA</span></span>
