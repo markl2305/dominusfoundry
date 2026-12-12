@@ -6,7 +6,7 @@ import "@/app/styles/pages/qp-b.css";
 import "@/app/styles/pages/articles.css";
 
 export const metadata = {
-  title: "AI Software Company for Construction and Trades — Forge by Dominus Foundry",
+  title: "Forge by Dominus Foundry: AI Software for Contractors",
   description:
     "Dominus Foundry builds Forge — AI-native software for commercial installation contractors: LiDAR scan-to-proposal, CRM, dialer, projects, and invoicing in one platform.",
   alternates: {
