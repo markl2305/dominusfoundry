@@ -20,7 +20,7 @@ export const metadata = {
 export default function Privacy() {
   return (
     <div className="qpb qp-plain qp-legal">
-      <PageHero title="Privacy Policy" lead="Last updated: October 15, 2026" />
+      <PageHero eyebrow="Privacy" title="Privacy Policy" lead="Last updated: October 15, 2026" />
 
       <section className="section pg-legal">
         <div className="wrap">

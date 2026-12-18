@@ -44,19 +44,13 @@ const VIEWPORT_HEIGHT = 1400;
 // be visually clipped by an ancestor's overflow.
 const CHECKS = [
   {
-    /* 2026-10-14 (site-wide redesign): content fades in once as it is scrolled
-       to, so every target is brought into view and probed only once it has
-       settled (`settle`, the same per-target wait /pitch uses). Each family has
-       an exact required `count` (review R1's rule): zero matches fail, and so
-       does a family that gains or loses members. Counts measured on the
-       redesigned page at 320 and 1440: 5 rate-card rows, 1 hire button, 3
-       footer columns carrying 14 links (FOOTER_COLS). */
+    // Copper footer has three link columns. Check every link separately, plus the legal row below.
     route: '/pricing',
     settle: true,
     selectors: [
-      { label: 'footer contact column', selector: '.footer .f-col', count: 3 },
-      { label: 'footer link/span text', selector: '.footer .f-col a, .footer .f-col span', count: 14 },
-      { label: 'footer email', selector: '.footer a[href="mailto:foundry@dominusfoundry.com"]', count: 1 },
+      { label: 'footer contact column', selector: '.footerTop > div:not(:first-child)', count: 3 },
+      { label: 'footer link/span text', selector: '.footerTop > div:not(:first-child) a', count: 20 },
+      { label: 'footer email', selector: 'footer a[href="mailto:foundry@dominusfoundry.com"]', count: 1 },
       { label: 'hire CTA buttons', selector: '#hire .btn', count: 1 },
       { label: 'quote row value', selector: '.pline .pl-v', count: 5 },
       { label: 'quote row label', selector: '.pline .pl-k', count: 5 },
@@ -81,40 +75,53 @@ const CHECKS = [
        detail and source text. `chunksBlocked` reloads the page with its script
        chunks refused and measures the server-rendered architecture text (all
        four layers, both views) that the interactive tabs replace when the
-       script runs. The nav and the scrolling income tables are measured by the
-       port's own mobile matrix: this probe reads labels hidden by design and
-       tables that scroll inside their frame as failures. */
+       script runs. The two focusable income tables scroll horizontally. Test
+       their frames and the reachability of every cell's text. */
     route: '/pitch',
     settle: true,
     openDetails: '.dfp details',
     selectors: [
-      { label: 'footer contact column', selector: '.footer .f-col', count: 3 },
-      { label: 'footer link/span text', selector: '.footer .f-col a, .footer .f-col span', count: 14 },
+      { label: 'footer contact column', selector: '.footerTop > div:not(:first-child)', count: 3 },
+      { label: 'footer link/span text', selector: '.footerTop > div:not(:first-child) a', count: 20 },
+      // The current briefing has ten numbered chapters. The three other headings
+      // are Five questions, Market and the closing CTA. Pin each content family.
       { label: 'chapter headings', selector: '.dfp .h2', count: 13 },
-      { label: 'proof ledger rows', selector: '.dfp .ledger-row', count: 12 },
-      { label: 'proof ledger copy and badges', selector: '.dfp .ledger-row .copy, .dfp .ledger .badge', count: 24 },
-      { label: 'key/value rows (VII and the historical scenarios)', selector: '.dfp .rows > div, .dfp .rows > div > span', count: 69 },
-      { label: 'raise term cells', selector: '.dfp .terms > div, .dfp .terms strong', count: 20 },
+      { label: 'chapter links (opened)', selector: '.dfp .chapter-menu a', count: 14 },
+      { label: 'proof ledger rows', selector: '.dfp .ledger-row', count: 17 },
+      { label: 'proof ledger copy and badges', selector: '.dfp .ledger-row .copy, .dfp .ledger .badge', count: 34 },
+      { label: 'proof summary groups', selector: '#proof .proof-group', count: 5 },
+      { label: 'proof summary items', selector: '#proof .pg-list li', count: 17 },
+      { label: 'five questions and answers', selector: '#thirty .rows > div, #thirty .rows > div > span', count: 15 },
+      { label: 'II problem and evaluation key/value rows', selector: '#problem .rows > div, #problem .rows > div > span', count: 21 },
+      { label: 'raise term cells', selector: '.dfp .terms > div, .dfp .terms strong', count: 12 },
+      { label: 'use-of-funds summary and amounts', selector: '.dfp .funds-sum-rows li, .dfp .funds-sum-rows .a', count: 16 },
+      { label: 'market sizing cards', selector: '#market .sizing-card', count: 3 },
+      { label: 'independent market theses', selector: '#market .market-card', count: 2 },
       { label: 'figure blocks', selector: '.dfp .figure, .dfp .figure .v', count: 12 },
-      { label: 'III responsibility cards', selector: '#buys .card', count: 6 },
-      { label: 'IV layer tabs', selector: '.dfp .layer', count: 4 },
-      { label: 'IV selected layer explanation', selector: '.dfp .layer-detail', count: 1 },
-      { label: 'VIII responsibility cards', selector: '#msp .card', count: 3 },
-      { label: 'IX horizon items', selector: '.dfp .horizon li', count: 3 },
-      { label: 'X defensibility cards', selector: '#position .g4 .card', count: 4 },
-      { label: 'disclosure bodies (opened)', selector: '.dfp .ch-body > details.more > .more-body', count: 5 },
-      { label: 'diligence source notes (opened)', selector: '.dfp .src-list > p', count: 15 },
+      { label: 'I early value cards', selector: '#story .g3 .card', count: 3 },
+      { label: 'II problem cards', selector: '#problem .problem-grid .card', count: 4 },
+      { label: 'III responsibility cards', selector: '#solution .g3 .card', count: 6 },
+      { label: 'IV durable asset cards', selector: '#record .g3 .card', count: 3 },
+      { label: 'V delivery cards', selector: '#how .g3 .card', count: 3 },
+      { label: 'V layer tabs', selector: '.dfp .layer', count: 4 },
+      { label: 'V selected layer explanation', selector: '.dfp .layer-detail', count: 1 },
+      { label: 'VII responsibility cards', selector: '#plan .split3 .card', count: 3 },
+      { label: 'IV horizon items', selector: '.dfp .horizon li', count: 3 },
+      { label: 'VIII defensibility cards', selector: '#position .g4 .card', count: 4 },
+      { label: 'disclosure bodies (opened)', selector: '.dfp .ch-body > details.more > .more-body', count: 9 },
+      { label: 'diligence source notes (opened)', selector: '.dfp .src-list > p', count: 20 },
       { label: 'thesis chain steps', selector: '.dfp .sequence li', count: 4 },
       { label: 'founder columns', selector: '.dfp .founders article', count: 2 },
       { label: 'hero and CTA buttons', selector: '.hero-actions .btn, .cta-actions .btn', count: 5 },
       { label: 'at-a-glance figures', selector: '.dfp .glance-item, .dfp .glance-v', count: 8 },
-      { label: 'use-of-funds rows', selector: '.dfp .funds-rows > div, .dfp .funds-rows .amt', count: 28 },
+      { label: 'use-of-funds rows', selector: '.dfp .funds-rows > div, .dfp .funds-rows .amt', count: 32 },
       { label: 'income chart heading and readout', selector: '.dfp .chart-head .k, .dfp .readout', count: 2 },
+      { label: 'income table scroll regions', selector: '.dfp .table-wrap[role="region"][aria-label][tabindex="0"]', count: 2 },
       { label: 'patent filings', selector: '.dfp .filings li', count: 3 },
     ],
     sheet: {
       rows: '.dfp .ledger-row',
-      count: 12,
+      count: 17,
       next: '#sheetNext',
       selectors: [
         { label: 'proof sheet title', selector: '#sheetTitle', count: 1 },
@@ -131,17 +138,12 @@ const CHECKS = [
     },
   },
   {
-    /* 2026-10-14: `settle` and exact counts, as /pricing above. Footer: 14 list
-       items (FOOTER_COLS), 18 links (those 14, the crest lockup, the privacy
-       line's link, "Your privacy choices" (2026-10-15, consent by region) and
-       the NVIDIA Inception badge (d9781ca); the former membership badge was
-       removed 2026-10-15). Application: 2 columns, 11
-       controls (the form, its fields, the file input and the submit button). */
+    // Check all footer link targets, including privacy choices and the Inception badge.
     route: '/careers',
     settle: true,
     selectors: [
-      { label: 'footer contact column', selector: 'footer [aria-labelledby="footer-heading"] li, footer li', count: 14 },
-      { label: 'footer contact/nav links', selector: 'footer a', count: 18 },
+      { label: 'footer contact column', selector: '.footerTop > div:not(:first-child) a', count: 20 },
+      { label: 'footer contact/nav links', selector: 'footer a', count: 25 },
       { label: 'footer email', selector: 'footer a[href="mailto:foundry@dominusfoundry.com"]', count: 1 },
       { label: 'application region', selector: '#apply', count: 1 },
       { label: 'application region columns', selector: '#apply > div > div > div', count: 2 },
@@ -206,6 +208,11 @@ function clipProbe(el) {
   while ((textNode = walker.nextNode())) {
     if (!textNode.textContent.trim()) continue;
     const parent = textNode.parentElement;
+    // Only the deliberately clipped new-tab announcement is nonvisual. The
+    // source link itself, including its full title, remains under test.
+    if (parent.matches('.dfp .market-card a[target="_blank"] > span.sr-only') &&
+        textNode.textContent.trim() === '(opens the source in a new tab)' &&
+        parent.offsetWidth === 1 && parent.offsetHeight === 1 && getComputedStyle(parent).overflow === 'hidden') continue;
     for (let node = parent; node; node = node.parentElement) {
       const s = getComputedStyle(node);
       if (s.display === 'none' || s.visibility !== 'visible' || Number(s.opacity) === 0) hidden = true;
@@ -216,12 +223,23 @@ function clipProbe(el) {
     if (!textRects.some(r => r.width > 0 && r.height > 0)) hidden = true;
     for (const box of textRects) boxes.push({ box, owner: parent });
   }
-  const offRight = Math.max(...boxes.map(({ box }) => box.right - innerWidth));
-  const offLeft = Math.max(...boxes.map(({ box }) => -box.left));
-  let clippedByAncestor = null;
-  for (const { box, owner } of boxes) {
-    for (let node = owner; node; node = node.parentElement) {
+  let offRight = -Infinity, offLeft = -Infinity, clippedByAncestor = null;
+  for (const entry of boxes) {
+    let box = entry.box;
+    for (let node = entry.owner; node; node = node.parentElement) {
       const style = getComputedStyle(node);
+      // Inside these two focusable regions a column may start offscreen.
+      // Project its text to the nearest reachable horizontal scroll position.
+      // Check clipping by all descendants before this translation and by the
+      // frame, ancestors and viewport afterwards. The frame must itself fit.
+      if (node.matches('.dfp .table-wrap[role="region"][tabindex="0"]') &&
+          ['auto', 'scroll'].includes(style.overflowX) && node.scrollWidth > node.clientWidth) {
+        const left = node.getBoundingClientRect().left + node.clientLeft, right = left + node.clientWidth;
+        const dx = Math.min(node.scrollLeft, Math.max(node.scrollLeft + node.clientWidth - node.scrollWidth,
+          Math.max(0, left - box.left) + Math.min(0, right - box.right)));
+        box = { left: box.left + dx, right: box.right + dx, top: box.top, bottom: box.bottom };
+        if (box.left < left - 1 || box.right > right + 1) clippedByAncestor = 'unreachable table content';
+      }
       const pRect = node.getBoundingClientRect();
       if (['hidden', 'clip'].includes(style.overflowX) &&
           (box.right > pRect.right + 1 || box.left < pRect.left - 1) ||
@@ -230,6 +248,8 @@ function clipProbe(el) {
         clippedByAncestor = node.tagName + (node.className ? '.' + String(node.className).split(' ').join('.') : '');
       }
     }
+    offRight = Math.max(offRight, box.right - innerWidth);
+    offLeft = Math.max(offLeft, -box.left);
   }
 
   return {

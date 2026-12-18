@@ -1,0 +1,92 @@
+/* The shared crest stays in the brand bar. Legacy pages keep their own hero. */
+.editorial .hero-in > .crest { display: none }
+:is(.editorial, .dfp) .sculpture-control {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  z-index: 2;
+  bottom: 0;
+  right: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #141210a8;
+  border: 1px solid #ffffff30;
+  color: #e0dcd6;
+  cursor: pointer;
+}
+:is(.editorial, .dfp) .sculpture-control svg { width: 18px; height: 18px; fill: currentColor; stroke: none }
+:is(.editorial, .dfp) .sculpture-control:hover { color: var(--glow); border-color: currentColor }
+:is(.editorial, .dfp) .sculpture-control:focus-visible { outline: 2px solid var(--glow); outline-offset: 3px }
+@media (max-width: 820px), (max-aspect-ratio: 9/11) {
+  :is(.editorial, .dfp) .sculpture-control { bottom: 18px; left: 0; right: auto }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.editorial, .dfp) .sculpture-control { display: none }
+  .editorial :is(.note-card, .guide-card):hover img { transform: none }
+}
+
+.editorial .qp-index a[aria-current="location"] { color: var(--accent); font-weight: 555 }
+.editorial .article :is(h2, h3) { scroll-margin-block-start: calc(var(--nav) + 26px) }
+.editorial .segp-panels > .segp-panel { grid-column: 1 / -1 }
+.editorial .segp .seg { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 24px }
+.editorial .segp .seg button { border: 1px solid var(--line) }
+.editorial .segp .seg button[aria-checked="true"] { color: white; background: #231f1b }
+.editorial .layer .chev { display: none }
+.dfp .chapter-menu details > div { overscroll-behavior: contain }
+.dfp .chapter-menu a:focus-visible { outline: 2px solid var(--glow); outline-offset: -2px }
+.dfp :is(.chapter, .glance) { scroll-margin-block-start: calc(var(--nav) + 60px) }
+
+/* Leave all four architecture layers readable if hydration is unavailable. */
+:is(.dfp, .editorial) #layerAll[data-ready="false"] { display: block }
+:is(.dfp, .editorial) .stack-wrap[data-ready="false"] { display: none }
+
+/* Preserve the site's functional controls within the editorial palette. */
+.editorial #film { width: auto }
+.editorial .rl-sheet { grid-column: 1 / -1; min-width: 0 }
+.editorial .rl-tools { margin-bottom: 24px }
+.editorial .rl-seg { display: flex; flex-wrap: wrap; gap: 6px }
+.editorial .rl-seg button { border: 1px solid var(--line) }
+.editorial .rl-seg button[aria-checked="true"] { color: #fff; background: #231f1b }
+.editorial .rl-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 24px }
+.editorial .rl-nav .btn { min-height: 44px }
+.editorial .btn:disabled { opacity: .5; cursor: default }
+.editorial .form .form-msg.err { color: #9c2921; margin-block: 16px }
+.editorial .form .pg-sms { margin-block: 26px }
+.editorial .form .file-pick { position: relative }
+.editorial .form .file-pick input[type="file"] {
+  position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer;
+}
+.editorial .file-face {
+  display: flex; align-items: center; gap: 12px; padding: 12px; background: #fff;
+  border: 1px solid #2e201c45; border-radius: 10px; font-size: 16px;
+}
+.editorial .file-face > span:first-child { flex: none; color: var(--accent); font-weight: 550 }
+.editorial .file-face > span:last-child { min-width: 0; overflow-wrap: anywhere; color: var(--muted) }
+.editorial .file-pick input:focus-visible + .file-face { outline: 2px solid var(--accent); outline-offset: 3px }
+@media print {
+  .sculpture, .sculpture-control, .dfp .chapter-menu { display: none }
+}
+
+/* The briefing's disclosures and evidence sheet sit on paper, including when
+   the system is in dark mode. Keep their text distinct from the contact dialog. */
+.copper.inside .dfp details.more p,
+.copper.inside .dfp .sheet .sheet-body p { color: var(--ink-2); max-width: 72ch }
+.copper.inside .dfp .sheet { background: var(--panel); color: var(--ink) }
+.copper.inside .dfp details.more > summary { display: flex; padding-block: 15px; line-height: 1.45 }
+.copper.inside .dfp .sheet { padding: 0 0 env(safe-area-inset-bottom, 0px) }
+.copper.inside .dfp .sheet-meta div { grid-template-columns: 9ch minmax(0, 1fr); overflow-wrap: anywhere }
+.copper.inside .dfp .sheet-body { grid-auto-rows: max-content; align-content: start }
+.copper.inside .dfp .sheet-body h3 { margin: 0 }
+@media (max-width: 395px) {
+  .copper.inside .dfp .sheet-meta div { grid-template-columns: minmax(0, 1fr); gap: 2px }
+  .copper.inside .dfp .sheet-nav .btn { padding: 0 14px }
+}
+
+/* Keep funding figures together on narrow screens and show the chart instruction
+   on touch devices as well. The two comparison tables have their own scroll area. */
+@media (max-width: 480px) {
+  .copper.inside .dfp .glance-grid { grid-template-columns: minmax(0, 1fr) }
+  .copper.inside .dfp .glance-item + .glance-item { border-left: 0; border-top: 1px solid var(--hair) }
+  .copper.inside .dfp .income-tools .hint { display: block }
+}

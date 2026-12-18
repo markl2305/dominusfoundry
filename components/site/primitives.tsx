@@ -1,10 +1,18 @@
 /* Page building blocks in the /pitch language (2026-10-14). Usable from server
    and client components alike. Each takes the page's own copy as children;
    nothing here carries copy of its own except the arrow glyph. */
-import type { CSSProperties, ReactNode } from 'react'
+import { Children, isValidElement, type CSSProperties, type ReactNode } from 'react'
+import Sculpture from '@/components/copper/Sculpture'
 import HeroEmbers from './HeroEmbers'
 
 export const Arr = () => <span className="arr" aria-hidden="true">→</span>
+
+// Retain authored line breaks, sizing long article titles independently of viewport.
+function headingLength(title: ReactNode): number {
+  if (typeof title === 'string') return title.length
+  if (isValidElement<{children?: ReactNode}>(title)) return headingLength(title.props.children)
+  return Array.isArray(title) ? Children.toArray(title).reduce<number>((n, child) => n + headingLength(child), 0) : 0
+}
 
 /* The dark forge at the top of every page. `data-hero` tells the nav to stay
    clear over it. `crest` shows the heraldic crest above the eyebrow. */
@@ -12,6 +20,7 @@ export function PageHero({ eyebrow, title, lead, actions, children, crest = fals
   eyebrow?: ReactNode; title: ReactNode; lead?: ReactNode; actions?: ReactNode; children?: ReactNode
   crest?: boolean; center?: boolean; tall?: boolean; embers?: boolean; id?: string; titleId?: string; meta?: ReactNode
 }) {
+  const length = headingLength(title)
   return <section className={`page-hero on-dark${center ? ' center' : ''}${tall ? ' tall' : ''}`} id={id} data-hero="" aria-labelledby={titleId}>
     {embers && <HeroEmbers />}
     <div className="wrap">
@@ -19,12 +28,13 @@ export function PageHero({ eyebrow, title, lead, actions, children, crest = fals
         {/* eslint-disable-next-line @next/next/no-img-element -- same crest file the site already serves */}
         {crest && <img className="crest" src="/brand/crest-full.png" alt="Dominus Foundry crest, Fide et Familia" width="124" height="140" />}
         {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-        <h1 className="display" id={titleId}>{title}</h1>
+        <h1 className={`display${length > 50 ? " long" : ""}${length > 75 ? " xlong" : ""}`} id={titleId}>{title}</h1>
         {lead && (typeof lead === 'string' ? <p className="lead">{lead}</p> : lead)}
         {actions && <div className="actions">{actions}</div>}
         {children}
       </div>
       {meta && <div className="hero-meta">{meta}</div>}
+      <Sculpture />
     </div>
   </section>
 }

@@ -76,7 +76,7 @@ export default function MentisPage() {
      journey as a sequence; the page's closing lines in the forge close band. */
   return (
     <div className="pg-systems pg-mentis qpb qp-mentis">
-      <PageHero
+      <PageHero eyebrow="Technology"
         title="Mentis™"
         lead={<>
           <p className="hero-tag">

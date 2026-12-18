@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import Link from "next/link";
+import Thumbnail from "@/components/copper/Thumbnail";
 import { PageHero } from "@/components/site/primitives";
 import "@/components/site/pages/learn.css";
 import "@/app/styles/pages/qp-b.css";
@@ -64,6 +65,7 @@ export default function LearnIndexPage() {
           <ul className="guide-grid">
             {articles.map(({ href, title, blurb }, i) => (
               <li key={href} className="card reveal guide-card" style={{ "--i": i } as CSSProperties}>
+                <Thumbnail index={i} />
                 <h2 className="tile-t">
                   <Link href={href}>
                     {title}

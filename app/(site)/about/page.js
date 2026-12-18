@@ -21,7 +21,7 @@ export default function About() {
   return (
     <div className="pg-about qpb qp-about">
       {/* Hero */}
-      <PageHero
+      <PageHero eyebrow="Our approach"
         crest
         title="We Build Bridges Through Technological Change"
         lead={

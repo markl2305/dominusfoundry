@@ -1,0 +1,42 @@
+/* Keep the consent controls, chat and other route shells outside the design. */
+html:has(.copper) { scroll-behavior:auto; background:#060606; color-scheme:dark; }
+#copper-top { background:#060606; line-height:normal; }
+.copper dialog { margin:auto; color:var(--snow); }
+
+.copper #nav .compact-contact {display:none}
+.copper > header { top:0; }
+body:has([data-consent-bar]:not([data-consent-reopened])) .copper > header { top:var(--consent-bar-visible,0px); }
+.copper .footerEnd {flex-wrap:wrap}
+.copper .footerEnd a:last-child svg {transform:rotate(180deg)}
+.copper .endorsement {display:grid;justify-items:center;text-align:center;gap:14px;padding-top:2rem;color:#b1aaa5;font-size:13px}
+.copper .endorsement small{max-width:72ch;line-height:1.5}
+.copper .endorsement span {color:#dfdad4;letter-spacing:.04em}
+.copper .sheet article a {max-width:100%;overflow-wrap:anywhere}
+.copper .sheet article {min-width:0}
+.copper footer .footerTop a {overflow-wrap:anywhere}
+@media(max-width:920px){
+  .copper header.menu #nav .compact-contact {display:flex}
+}
+/* Leave a clear hit area for the shared Ask Sabina launcher over every chapter. */
+.copper.home .stagefoot { padding-right:max(0px,calc(192px - (100vw - 100%) / 2)) }
+@media(max-width:600px){
+  .copper.home .stagefoot { padding-right:max(0px,calc(78px - (100vw - 100%) / 2)) }
+  .copper.home .scrollhint {font-size:0;gap:0;min-width:36px}
+}
+@media(max-width:380px){.copper.home .steps {display:none}}
+@media(min-width:601px) and (max-width:720px){.copper.home .scrollhint {font-size:0;gap:0;min-width:38px}}
+@media(prefers-reduced-motion:reduce){
+  html:has(.copper) {scroll-behavior:auto!important}
+}
+
+
+.copper #film .frame {width:100%}
+.copper #film .filmwriting {overflow-wrap:anywhere}
+body:has([data-consent-bar]:not([data-consent-reopened])) .copper.home {
+  --bar:min(22svh,var(--consent-bar-visible,0px));
+}
+.copper.home .stage {height:calc(100svh - var(--bar,0px))}
+.copper > header.menu #nav {max-height:calc(100svh - var(--nav) - var(--consent-bar-visible,0px))}
+@media(max-width:400px){
+  .copper .sheet .textlink {font-size:14px}
+}

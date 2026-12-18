@@ -196,13 +196,15 @@ export function LayerStack({ layers }: { layers: Layer[] }) {
   const [view, setView] = useState<'platform' | 'company'>('platform')
   const [swapKey, setSwapKey] = useState(0)
   const stack = useRef<HTMLDivElement>(null)
+  const [ready, setReady] = useState(false)
+  useIso(() => setReady(true), [])
   const select = (i: number, focus = false) => { setSel(i); setSwapKey((k) => k + 1); if (focus) stack.current?.querySelectorAll<HTMLElement>('.layer')[i]?.focus() }
   const l = layers[sel]
   return <>
   {/* Server-rendered and readable with no script: every layer, both halves. Once
       the page has hydrated the tabs below replace this list (pitch.css), and if
       the page script never arrives it is revealed again by the CSS failsafe. */}
-  <div className="layer-all reveal" id="layerAll">
+  <div className="layer-all reveal" id="layerAll" data-ready={ready}>
     {layers.map((x, i) => <details className="more" key={x.t} open>
       <summary><span className="ln">{i + 1}</span> {x.t} <span className="plus" aria-hidden="true" /></summary>
       <div className="more-body">
@@ -212,7 +214,7 @@ export function LayerStack({ layers }: { layers: Layer[] }) {
       </div>
     </details>)}
   </div>
-  <div className="stack-wrap reveal">
+  <div className="stack-wrap reveal" data-ready={ready}>
     <div className="stack" role="tablist" aria-label="Architecture layers" aria-orientation="vertical" id="stack" ref={stack}
       onKeyDown={(e) => { if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return; select((sel + (e.key === 'ArrowDown' ? 1 : layers.length - 1)) % layers.length, true); e.preventDefault() }}>
       {layers.map((x, i) => <button key={x.t} type="button" className="layer" role="tab" id={`layer-${i}`} aria-controls="layerPanel" aria-selected={i === sel} tabIndex={i === sel ? 0 : -1} style={{ '--d': i } as CSSProperties} onClick={() => select(i)}>

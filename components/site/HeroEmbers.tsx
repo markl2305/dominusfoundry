@@ -2,6 +2,8 @@
 /* Sparse hero embers, shared by /pitch and every page hero (2026-10-14).
    Moved unchanged out of app/pitch/ui.tsx, which re-exports it. */
 import { useEffect, useRef } from 'react'
+import { usePathname } from 'next/navigation'
+import { isCopper } from '@/components/copper/routes'
 
 /* ============================================================================
    EMBERS — sparse, hero only.
@@ -15,6 +17,10 @@ import { useEffect, useRef } from 'react'
    reduced motion the stylesheets still hide the canvas, as before.
    ========================================================================== */
 export default function HeroEmbers() {
+  return isCopper(usePathname()) ? null : <LegacyEmbers />
+}
+
+function LegacyEmbers() {
   const ref = useRef<HTMLCanvasElement>(null)
   useEffect(() => {
     const cv = ref.current; if (!cv) return

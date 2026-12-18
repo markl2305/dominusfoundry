@@ -2,8 +2,6 @@ import type { Metadata, Viewport } from 'next'
 import { fontVars } from '@/components/site/fonts'
 import PitchContent from './PitchContent'
 import T from './thesis.json'
-import './pitch.css'
-import '@/app/styles/pages/pitch.css'
 
 /* The redesigned page's three faces are self-hosted by next/font in
    components/site/fonts.ts (shared with every route since 2026-10-14): the
@@ -72,9 +70,7 @@ export const metadata: Metadata = {
    canonical, robots and the openGraph/twitter objects above are unchanged. */
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover' }
 
-/* 2026-10-14: /pitch carries its own nav (chapter button and progress line, plus
-   the shared site menu and theme control) and the shared site footer. Every
-   other route renders inside components/site/SiteShell. */
+/* The copper shell supplies shared navigation, footer and layered pitch styles. */
 export default function PitchPage() {
   return <PitchContent fontClass={fontVars} />
 }

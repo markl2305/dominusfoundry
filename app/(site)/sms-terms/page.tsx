@@ -12,7 +12,7 @@ export const metadata = {
 export default function SmsTerms() {
   return (
     <div className="qpb qp-plain qp-legal">
-      <PageHero title="SMS Messaging Terms" lead="Dominus Foundry™ — Mobile Messaging Program" />
+      <PageHero eyebrow="Communications" title="SMS Messaging Terms" lead="Dominus Foundry™ — Mobile Messaging Program" />
 
       <section className="section pg-legal">
         <div className="wrap">

@@ -5,14 +5,14 @@
    Codex-owned and not edited here. Agent and promise-tracking work is a
    supporting example further down. Claims, dated evidence and financial inputs
    keep their own sources; financing terms and the cost plan are unchanged. */
-import { useRef, type ReactNode } from 'react'
+import { useEffect, useRef, type ReactNode } from 'react'
 import T from './thesis.json'
 import { market as MS, annualPrice, tam, sam, som, somSensitivity, samSensitivity, illustrativeArr, companiesForIllustration, fmtBillions, fmtMillions, fmtInt, fmtUsd } from './market-sizing'
 import { PROOF, STATUS_LABEL, claim, AT_A_GLANCE, RAISE, ENTITY, CONTACT_EMAIL } from './claims'
 import { incomeAssumptions as a, incomeScenarios, financingTarget } from './income-model'
 import { plan as p, target, reserve, usd, budgetRows } from './finance'
-import SiteFooter from '@/components/site/SiteFooter'
-import { Badge, HeroEmbers, IncomeCase, LayerStack, PitchNav, ProofLedger, UseOfFunds, money, useReveal, type ChapterRef, type Layer } from './ui'
+import Sculpture from '@/components/copper/Sculpture'
+import { Badge, IncomeCase, LayerStack, ProofLedger, UseOfFunds, money, useReveal, type ChapterRef, type Layer } from './ui'
 
 function mailto(subject: string) {
   return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}`
@@ -140,8 +140,46 @@ function Screens({ items }: { items: Screen[] }) {
   </div>
 }
 
+function ChapterMenu() {
+  const menu = useRef<HTMLDetailsElement>(null)
+  useEffect(() => {
+    function outside(event: PointerEvent) {
+      if (menu.current?.open && !menu.current.contains(event.target as Node)) menu.current.open = false
+    }
+    function close(event: KeyboardEvent) {
+      if (menu.current?.open && event.key === 'Escape') {
+        menu.current.open = false
+        menu.current.querySelector('summary')?.focus()
+      }
+    }
+    document.addEventListener('pointerdown', outside)
+    document.addEventListener('keydown', close)
+    return () => {
+      document.removeEventListener('pointerdown', outside)
+      document.removeEventListener('keydown', close)
+    }
+  }, [])
+  const chapters = [
+    { id: 'top', name: 'Overview' },
+    { id: 'thirty', name: 'Five questions' },
+    { id: 'market', name: 'Market' },
+    { id: 'glance', name: 'At a glance' },
+    ...CHAPTERS,
+  ]
+  return <div className="chapter-menu" role="navigation" aria-label="Investor briefing">
+    <div className="wrap">
+      <details ref={menu}>
+        <summary>Investor briefing <span>Chapters</span></summary>
+        <div>
+          {chapters.map(({ id, name }) => <a key={id} href={`#${id}`} onClick={() => { menu.current!.open = false }}>{name}</a>)}
+        </div>
+      </details>
+    </div>
+  </div>
+}
+
 export default function PitchContent({ fontClass = '' }: { fontClass?: string }) {
-  const root = useRef<HTMLDivElement>(null)
+  const root = useRef<HTMLElement>(null)
   useReveal(root)
   const awrSabina = claim('awr-sabina')
   const awrForge = claim('awr-forge')
@@ -158,32 +196,28 @@ export default function PitchContent({ fontClass = '' }: { fontClass?: string })
   const count = (n: number, role: string) => `${['no', 'one', 'two', 'three', 'four'][n] ?? n} ${role.toLowerCase()}${n === 1 ? '' : 's'}`
   const hires = [count(p.salesHires.length, p.salesHires[0].role), count(p.technicalDeliveryHires.length, p.technicalDeliveryHires[0].role)].join(' and ')
 
-  return <div className={`dfp ${fontClass}`.trim()} ref={root}>
-    <a className="skip" href="#main">Skip to the pitch</a>
-    <PitchNav chapters={CHAPTERS} ctaHref={mailto('Discuss the investment — Dominus Foundry')} />
-
-    <main id="main">
+  return <main id="main" className={`dfp page-pitch ${fontClass}`.trim()} ref={root}>
       {/* HERO — the one-sentence version, with the ask kept on the front page */}
       <section className="hero on-dark" id="top" aria-labelledby="hero-title">
-        <HeroEmbers />
-        <div className="wrap hero-in">
-          {/* eslint-disable-next-line @next/next/no-img-element -- same crest file the site already serves */}
-          <img className="crest" src="/brand/crest-full.png" alt="Dominus Foundry crest, Fide et Familia" width="124" height="140" />
-          <p className="eyebrow">{T.eyebrow}</p>
-          <h1 className="display" id="hero-title">{T.hero.line1} <em>{T.hero.line2}</em></h1>
-          <p className="lead">{T.hero.lead}</p>
-          <div className="hero-actions">
-            <a className="btn btn-solid" href={mailto('Discuss the investment — Dominus Foundry')}>Discuss the investment <Arr /></a>
-            <a className="btn btn-ghost" href="#thirty">The 30-second version <Arr /></a>
+        <div className="wrap">
+          <div className="hero-in">
+            <p className="eyebrow">{T.eyebrow}</p>
+            <h1 className="display long" id="hero-title">{T.hero.line1} <em>{T.hero.line2}</em></h1>
+            <p className="lead">{T.hero.lead}</p>
+            <div className="hero-actions">
+              <a className="btn btn-solid" href={mailto('Discuss the investment — Dominus Foundry')}>Discuss the investment <Arr /></a>
+              <a className="btn btn-ghost" href="#thirty">The 30-second version <Arr /></a>
+            </div>
+            <div className="chips">
+              <span className="chip">Raising <b className="num">{RAISE.amount}</b> · SAFE · <b className="num">{RAISE.cap}</b> cap</span>
+              <span className="chip">{ENTITY.plan}</span>
+              <span className="chip">Terms as of <b className="num">{RAISE.asOf}</b></span>
+            </div>
           </div>
-          <div className="chips">
-            <span className="chip">Raising <b className="num">{RAISE.amount}</b> · SAFE · <b className="num">{RAISE.cap}</b> cap</span>
-            <span className="chip">{ENTITY.plan}</span>
-            <span className="chip">Terms as of <b className="num">{RAISE.asOf}</b></span>
-          </div>
+          <Sculpture />
         </div>
-        <a className="scroll-cue" href="#thirty" aria-label="Scroll to the 30-second version"><span />Scroll</a>
       </section>
+      <ChapterMenu />
 
       {/* THE 30-SECOND VERSION — five questions from thesis.json */}
       <section className="chapter" id="thirty" aria-labelledby="h-thirty">
@@ -567,8 +601,5 @@ export default function PitchContent({ fontClass = '' }: { fontClass?: string })
           </div>
         </div>
       </section>
-    </main>
-
-    <SiteFooter blurb={<>Dominus Foundry builds and operates Managed AI for businesses. Sabina is your company&apos;s own AI, shaped around your systems, knowledge, people, and authority. Built and held by Mark &amp; Bri Lord in Albuquerque, New Mexico.</>} />
-  </div>
+  </main>
 }

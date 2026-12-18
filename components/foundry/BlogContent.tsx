@@ -12,6 +12,7 @@
    over the card, so the accessible name stays the title alone. */
 import { Icon } from './Marks'
 import type { CSSProperties } from 'react'
+import Thumbnail from '@/components/copper/Thumbnail'
 import { ClosingCta, PageHero } from '@/components/site/primitives'
 import '@/components/site/pages/pricing-blog.css'
 import '@/app/styles/pages/qp-b.css'
@@ -80,6 +81,7 @@ function ReadLink() {
 function NoteCard({ n, i, archived = false, lead = false }: { n: Note; i: number; archived?: boolean; lead?: boolean }) {
   return (
     <li className={`card reveal note-card${lead ? ' is-lead' : ''}${archived ? ' is-archived' : ''}`} style={{ '--i': i } as CSSProperties}>
+      <Thumbnail index={i} />
       <article>
         <h3 className="tile-t">
           <a href={n.href}>{n.t}</a>
@@ -163,7 +165,7 @@ export default function BlogContent() {
               </div>
               <ul className="note-grid">
                 {archive.map((n, i) => (
-                  <NoteCard n={n} i={i} key={n.href} archived />
+                  <NoteCard n={n} i={i + (lead ? 1 : 0) + rest.length} key={n.href} archived />
                 ))}
               </ul>
             </div>

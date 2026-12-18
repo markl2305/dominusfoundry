@@ -99,27 +99,6 @@ export default function CompanyContent() {
       </Sec>
 
       <Sec id="leadership" name="The founders" className="pg-company" eyebrow="The Founders" title="Two founders. One family company.">
-        <figure className="photo wide reveal">
-          <picture>
-            <source
-              type="image/webp"
-              srcSet="/founders/founders-800.webp 800w, /founders/founders-1600.webp 1600w"
-              sizes="(max-width: 1180px) 92vw, 1080px"
-            />
-            <img
-              src="/founders/founders-1600.jpg"
-              srcSet="/founders/founders-800.jpg 800w, /founders/founders-1600.jpg 1600w"
-              sizes="(max-width: 1180px) 92vw, 1080px"
-              width={1600}
-              height={900}
-              loading="lazy"
-              decoding="async"
-              alt="Brianna Lord, CEO, and Mark Lord, CTO, of Dominus Foundry."
-            />
-          </picture>
-          <figcaption>Mark &amp; Bri Lord · Albuquerque, New Mexico</figcaption>
-        </figure>
-
         <div className="grid g2 founders">
           <article className="card reveal" style={{ '--i': 0 } as CSSProperties}>
             <p className="role">CTO</p>
