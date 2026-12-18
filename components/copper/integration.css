@@ -40,3 +40,35 @@ body:has([data-consent-bar]:not([data-consent-reopened])) .copper.home {
 @media(max-width:400px){
   .copper .sheet .textlink {font-size:14px}
 }
+/* Oxidized copper. Use the pale mineral color on dark panels, deep green on paper. */
+.copper {
+  --patina: #78d6b7;
+  --patina-lit: #9be7c9;
+  --patina-ink: #082a21;
+  --patina-deep: #12604e;
+}
+.copper .pill, .copper header .pill.line, .copper.inside main .on-dark .btn.btn-solid {
+  background: var(--patina);
+  color: var(--patina-ink);
+  border-color: transparent;
+  font-weight: 600;
+}
+.copper .pill:hover, .copper header .pill.line:hover, .copper.inside main .on-dark .btn.btn-solid:hover {
+  background: var(--patina-lit);
+  color: var(--patina-ink);
+  border-color: transparent;
+}
+.copper.inside main .btn.btn-solid {
+  background: var(--patina-deep);
+  border-color: transparent;
+  color: #fff;
+}
+.copper.inside main .btn.btn-solid:hover {
+  background: #0b4d3d;
+  color: #fff;
+}
+.copper :is(.pill,.btn-solid):focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 7px #104537;
+}

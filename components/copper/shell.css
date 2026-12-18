@@ -189,8 +189,8 @@ body:has(.copper dialog[open]){overflow:hidden}
 .copper .sheet small{color:var(--glow);font-size:13px;display:block;margin-bottom:8px}
 .copper .sheet p{color:#ddd;line-height:1.55}
 .copper .sheet .pill{width:100%;margin-top:14px}
-.copper #film{width:min(94vw,1100px);background:black;overflow:hidden}
-.copper #film .dialogtop{position:absolute;z-index:3;width:100%;color:white;font-size:14px}
+.copper dialog#film{width:min(94vw,1100px);background:black;overflow:hidden}
+.copper dialog#film .dialogtop{position:absolute;z-index:3;width:100%;color:white;font-size:14px}
 .copper .frame{position:relative;aspect-ratio:16/9;max-height:86svh;min-height:370px;display:flex;align-items:center;isolation:isolate;overflow:hidden}
 .copper .filmphoto{position:absolute;inset:-8% -5% -8% 29%;z-index:-1;background-size:cover;background-position:center;mask-image:linear-gradient(90deg,transparent,#000 85%);opacity:.77}
 .copper .filmwriting{padding:8%;max-width:88%;text-shadow:0 1px 24px #000}
