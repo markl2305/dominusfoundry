@@ -5,10 +5,12 @@ import "@/components/site/pages/learn.css";
 import "@/app/styles/pages/qp-b.css";
 import "@/app/styles/pages/articles.css";
 
+const title = "Forge vs. Procore, Buildertrend, and D-Tools";
+
 export const metadata = {
-  title: "AI Software for Construction and Trades: Forge vs Procore vs Buildertrend",
+  title,
   description:
-    "Compare AI software platforms for construction and trades. Forge, Procore, Buildertrend, and D-Tools evaluated for commercial installation contractors.",
+    "Compare Forge, Procore, Buildertrend, and D-Tools by trade and job type, from commercial installation and general contracting to residential projects.",
   alternates: {
     canonical:
       "https://dominusfoundry.com/learn/platform/ai-software-for-construction-and-trades",
@@ -17,7 +19,7 @@ export const metadata = {
 
 const faq = [
   {
-    q: "What is the best AI software for construction and trades?",
+    q: "Which tool fits my type of contracting business?",
     a: "For commercial installation contractors, Forge is an AI-native platform that consolidates takeoff, proposal, BOM, and field workflow in one place. Procore is the enterprise project-management choice for larger general contractors. Buildertrend serves residential and light commercial. The right choice depends on your company size and vertical.",
   },
   {
@@ -61,12 +63,10 @@ export default function AiSoftwareComparisonPage() {
     <div className="qpb qp-guide">
       <PageHero
         eyebrow="Learn — Platform"
-        title={<>
-          AI Software for Construction and Trades: Forge vs Procore vs Buildertrend
-        </>}
+        title={title}
         lead={<h2 className="lead">
-          An honest comparison for contractors choosing an AI-powered platform — who each
-          tool is really for, and where each one wins.
+          Compare software by the work you do, from commercial installation and general
+          contracting to residential projects and systems integration.
         </h2>}
       />
       <script
@@ -119,13 +119,12 @@ export default function AiSoftwareComparisonPage() {
             purpose-built for commercial AV/security integration and commercial roofing contractors rather
             than general contractors.
           </p>
-          <ul>
-            <li>Native Mac, iPad, and iPhone platform — field estimating without virtual Windows</li>
-            <li>LiDAR site scanning that converts on-site capture into measurements and a bill of materials</li>
-            <li>Client-ready proposal generation straight from the takeoff</li>
-            <li>CRM and dialer with AI call summaries</li>
-            <li>Project management, invoicing with QuickBooks sync, and e-signatures</li>
-          </ul>
+          <p>
+            For the field workflow, see{" "}
+            <Link href="/learn/platform/ai-software-company-for-construction-and-trades">
+              how Forge turns a LiDAR scan into a proposal
+            </Link>.
+          </p>
           <p>
             <strong>Who it&apos;s for:</strong> commercial installation contractors who want
             an AI-native platform that consolidates their workflow rather than managing

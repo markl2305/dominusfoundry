@@ -14,7 +14,8 @@ import '@/app/styles/pages/articles.css';
 // (Google Analytics, Vercel Web Analytics, cookieless Google Ads measurement); no other legal sentence changed.
 export const metadata = {
   title: 'Privacy Policy — Dominus Foundry',
-  description: 'How we collect, use, and protect your information at Dominus Foundry.'
+  description: 'How we collect, use, and protect your information at Dominus Foundry.',
+  alternates: { canonical: 'https://dominusfoundry.com/privacy' },
 };
 
 export default function Privacy() {

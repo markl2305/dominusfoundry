@@ -9,6 +9,7 @@ export const metadata = {
   title: "Beyond Chatbots: Why Teams Need Operations Intelligence",
   description:
     "Why teams need an operations intelligence layer instead of more chatbots—memory, context, and behavior across calls, invoices, and orders.",
+  alternates: { canonical: "https://dominusfoundry.com/blog/operations-intelligence-for-small-teams" },
 };
 
 export default function OperationsIntelligenceArticle() {
@@ -20,6 +21,9 @@ export default function OperationsIntelligenceArticle() {
         lead="The next step isn’t another assistant — it’s a brain that understands your operations."
       >
         <p className="fine">Foundry Notes · Archive · Publication date not recorded</p>
+        <p className="fine">
+          <Link href="/company#leadership">Published by Dominus Foundry LLC</Link>
+        </p>
       </PageHero>
       <section className="section tight">
         <div className="wrap">

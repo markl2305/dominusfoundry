@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: "Revenue Engine | Dominus Foundry™",
   description:
     "From signed deal to collected cash — without chasing. Onboarding, invoicing, and collections running without you in the loop.",
+  alternates: { canonical: "https://dominusfoundry.com/systems/revenue" },
 };
 
 const solutions = [

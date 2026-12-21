@@ -9,7 +9,8 @@ import "@/app/styles/pages/about.css";
 
 export const metadata = {
   title: 'About — Dominus Foundry',
-  description: 'Operator-grade AI infrastructure built by the Lord family. Based in Albuquerque, building for the long haul.'
+  description: 'Operator-grade AI infrastructure built by the Lord family. Based in Albuquerque, building for the long haul.',
+  alternates: { canonical: 'https://dominusfoundry.com/about' },
 };
 
 // 2026-10-14: restyled in the site-wide redesign (components/site). Copy unchanged.

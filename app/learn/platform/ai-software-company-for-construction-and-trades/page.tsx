@@ -5,10 +5,13 @@ import "@/components/site/pages/learn.css";
 import "@/app/styles/pages/qp-b.css";
 import "@/app/styles/pages/articles.css";
 
+const title = "Forge Workflow: From LiDAR Scan to Proposal";
+const description =
+  "Follow a Forge job from LiDAR capture on an iPhone or iPad through takeoff, a bill of materials, and a proposal for a commercial installation.";
+
 export const metadata = {
-  title: "Forge by Dominus Foundry: AI Software for Contractors",
-  description:
-    "Dominus Foundry builds Forge — AI-native software for commercial installation contractors: LiDAR scan-to-proposal, CRM, dialer, projects, and invoicing in one platform.",
+  title,
+  description,
   alternates: {
     canonical:
       "https://dominusfoundry.com/learn/platform/ai-software-company-for-construction-and-trades",
@@ -18,10 +21,8 @@ export const metadata = {
 const articleJsonLd = {
   "@context": "https://schema.org",
   "@type": "Article",
-  headline:
-    "AI Software Company for Construction and Trades — Forge by Dominus Foundry",
-  description:
-    "Dominus Foundry builds Forge — AI-native software for commercial installation contractors: LiDAR scan-to-proposal, CRM, dialer, projects, and invoicing in one platform.",
+  headline: title,
+  description,
   author: { "@type": "Organization", name: "Dominus Foundry" },
   publisher: {
     "@type": "Organization",
@@ -37,8 +38,8 @@ const articleJsonLd = {
 
 const faq = [
   {
-    q: "What makes Forge different from traditional construction software?",
-    a: "Forge is built from the ground up as an AI-native platform rather than legacy software with AI features bolted on. Field capture, estimating, proposals, and project workflow share one data model, so the AI works on structured data end to end — from LiDAR scan to client-ready proposal.",
+    q: "How does a site scan become a proposal in Forge?",
+    a: "Field capture, estimating, proposals, and project workflow share one data model. The scan supplies the measurements for the takeoff, which feeds the equipment list and proposal.",
   },
   {
     q: "Which trade verticals does Forge serve?",
@@ -73,12 +74,10 @@ export default function AiSoftwareCompanyPage() {
     <div className="qpb qp-guide">
       <PageHero
         eyebrow="Learn — Platform"
-        title={<>
-          AI Software Company for Construction and Trades — Forge by Dominus Foundry
-        </>}
+        title={title}
         lead={<h2 className="lead">
-          Yes — Dominus Foundry builds AI software for construction and trades. Here is
-          exactly what it does.
+          Follow a commercial installation from field measurements to the proposal
+          you hand to the client.
         </h2>}
       />
       <script
@@ -94,44 +93,24 @@ export default function AiSoftwareCompanyPage() {
         <div className="qp-read has-index">
         <div className="qp-read-col">
         <div className="article">
-          <h3>What Forge is</h3>
+          <h3>1. Capture the site</h3>
           <p>
-            Forge by Dominus Foundry is an AI-native operating platform for commercial
-            installation contractors. It consolidates field measurement, estimating,
-            proposals, CRM, and project management into a single platform built
-            specifically for commercial AV/security integration and commercial roofing contractors.
-          </p>
-          <p>
-            Unlike traditional construction software that adds AI features as
-            afterthoughts, Forge was architected with AI in its core workflow: a field
-            tech scans a site with an iPhone or iPad Pro, and the platform turns that
-            capture into measurements, a bill of materials, and a client-ready proposal.
+            A field technician uses an iPhone or iPad Pro to capture the site with LiDAR.
+            The scan supplies the measurements for the takeoff.
           </p>
 
-          <h3>
-            What the platform actually does
-          </h3>
-          <ul>
-            <li>
-              <strong>LiDAR scan-to-proposal.</strong> On-site capture on Apple hardware
-              becomes accurate measurements, an equipment BOM, and a proposal — no
-              Windows desktop required.
-            </li>
-            <li>
-              <strong>CRM and dialer with AI call summaries.</strong> Reps work leads,
-              call from the platform, and get AI-generated notes and summaries from
-              recorded calls.
-            </li>
-            <li>
-              <strong>Projects and field workflow.</strong> Project management that stays
-              connected to the estimate and the site data instead of living in a separate
-              tool.
-            </li>
-            <li>
-              <strong>Invoicing and e-signatures.</strong> Proposals move to signed
-              agreements and invoices, with QuickBooks sync for accounting.
-            </li>
-          </ul>
+          <h3>2. Build the takeoff and equipment list</h3>
+          <p>
+            Forge connects the takeoff to the equipment catalog to produce the bill of
+            materials. The estimate draws on the same site data collected in the field.
+          </p>
+
+          <h3>3. Turn the estimate into a proposal</h3>
+          <p>
+            The proposal carries forward the measurements and equipment list from the
+            estimate. After the customer signs, the same job record connects the
+            agreement to project work and invoicing.
+          </p>
 
           <h3>Who builds Forge</h3>
           <p>
@@ -143,22 +122,6 @@ export default function AiSoftwareCompanyPage() {
             platform reflects actual field operations, not a generic SaaS template applied
             to construction. Dominus Foundry holds multiple provisional patent filings
             related to the Forge platform and its capture technology.
-          </p>
-
-          <h3>
-            Why AI-native architecture matters
-          </h3>
-          <p>
-            Legacy construction software started as manual workflows digitized into
-            software, with AI added later at arm&apos;s length from the underlying data.
-            Forge&apos;s AI operates on data structures designed for it from the start —
-            the scan, the takeoff, the catalog, and the proposal share one model, which
-            makes the outputs accurate enough to hand to a client.
-          </p>
-          <p>
-            For a contractor evaluating platforms, the question isn&apos;t whether the
-            software advertises AI features — nearly every platform does now. The question
-            is whether the AI is genuinely integrated or bolted on.
           </p>
 
           <h3>
@@ -181,27 +144,11 @@ export default function AiSoftwareCompanyPage() {
             </li>
           </ul>
 
-          <h3>
-            How Forge compares to traditional construction software
-          </h3>
           <p>
-            Traditional options fall into three categories: enterprise ERPs built for
-            large organizations, point solutions that solve one problem well, and
-            horizontal platforms that try to cover everything. Enterprise ERPs carry
-            overhead small contractors don&apos;t need; point solutions require stitching
-            together multiple vendors; horizontal platforms lack the vertical specificity
-            that makes a tool useful on a jobsite.
-          </p>
-          <p>
-            Forge targets the gap: a vertically-specific platform with the breadth of an
-            ERP and the usability of a point solution. See the full{" "}
-            <Link
-             
-              href="/learn/platform/ai-software-for-construction-and-trades"
-            >
-              comparison against Procore, Buildertrend, and D-Tools
-            </Link>
-            .
+            If you are evaluating vendors, see the{" "}
+            <Link href="/learn/platform/ai-software-for-construction-and-trades">
+              comparison of Forge, Procore, Buildertrend, and D-Tools
+            </Link>.
           </p>
 
           <h3>Getting started</h3>

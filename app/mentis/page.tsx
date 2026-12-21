@@ -11,6 +11,7 @@ export const metadata = {
   title: "Mentis™ | The Human-Governed Operating System | Dominus Foundry™",
   description:
     "Mentis™ is where everything connects. A complete operational intelligence layer that coordinates decisions, maintains authority, and ensures nothing drifts.",
+  alternates: { canonical: "https://dominusfoundry.com/mentis" },
 };
 
 const capabilities = [

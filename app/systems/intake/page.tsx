@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: "Intake Engine | Dominus Foundry™",
   description:
     "Every lead. Every channel. One engine. Capture, qualify, route, and book before leads go cold.",
+  alternates: { canonical: "https://dominusfoundry.com/systems/intake" },
 };
 
 const channels = [

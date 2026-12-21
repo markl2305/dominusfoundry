@@ -39,6 +39,7 @@ export const metadata = {
     // declares openGraph must repeat `images`.
     images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Dominus Foundry" }],
   },
+  alternates: { canonical: "https://dominusfoundry.com/blog/between-human-and-ai" },
 };
 
 export default function BetweenHumanAndAIPage() {
@@ -50,6 +51,9 @@ export default function BetweenHumanAndAIPage() {
       >
         <p className="fine">
           April 9, 2026 — Mark Lord and Claude
+        </p>
+        <p className="fine">
+          <Link href="/company#leadership">Published by Dominus Foundry LLC</Link>
         </p>
       </PageHero>
       <section className="section tight">

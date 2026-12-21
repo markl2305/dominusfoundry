@@ -9,7 +9,8 @@ import "@/app/styles/pages/careers.css";
 export const metadata = {
   title: "Careers — Founding Sales Rep | Dominus Foundry™",
   description:
-    "Join the sales team at Dominus Foundry™, a Managed AI company. We build and operate Sabina, your company's own AI, and Forge™, the operating platform and tools beneath and alongside her. 19 provisional patent applications plus a non-provisional filing — patent pending. Earn the full first month's subscription on collection, plus a 15% residual forever. Ground floor opportunity.",
+    "Apply for a founding sales rep position at Dominus Foundry. Learn what you would sell, how the role works, and how to apply.",
+  alternates: { canonical: "https://dominusfoundry.com/careers" },
 };
 
 const platformFeatures = [

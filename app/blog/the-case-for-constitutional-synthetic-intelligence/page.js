@@ -17,6 +17,7 @@ export const metadata = {
     "constitutional AI",
     "virtual employees",
   ],
+  alternates: { canonical: "https://dominusfoundry.com/blog/the-case-for-constitutional-synthetic-intelligence" },
 };
 
 export default function ConstitutionalSyntheticIntelligencePage() {
@@ -28,6 +29,9 @@ export default function ConstitutionalSyntheticIntelligencePage() {
         lead="The AI industry is racing toward capability. Almost no one is racing toward accountability. What if we built the governance layer first?"
       >
         <p className="fine">By Mark Lord · December 17, 2025</p>
+        <p className="fine">
+          <Link href="/company#leadership">Published by Dominus Foundry LLC</Link>
+        </p>
       </PageHero>
       <section className="section tight">
         <div className="wrap">

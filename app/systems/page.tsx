@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   title: "Systems | Dominus Foundry™",
   description:
     "Three engines. Every operational problem your business faces maps to one of them.",
+  alternates: { canonical: "https://dominusfoundry.com/systems" },
 };
 
 const systems = [

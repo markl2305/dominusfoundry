@@ -6,9 +6,10 @@ import "@/app/styles/pages/qp-b.css";
 import "@/app/styles/pages/articles.css";
 
 export const metadata = {
-  title: "Synthetic Intelligence Is the Next Layer of AI: From Answers to Accountable Action",
+  title: "Synthetic Intelligence: From Answers to Accountable Action",
   description:
     "Synthetic intelligence is the shift from AI that responds to AI that executes—with memory, policies, verification, and audit trails. Here’s what’s coming and how Mentis fits.",
+  alternates: { canonical: "https://dominusfoundry.com/blog/synthetic-intelligence-mentis" },
 };
 
 export default function SyntheticIntelligenceMentisPage() {
@@ -20,6 +21,9 @@ export default function SyntheticIntelligenceMentisPage() {
         lead="Synthetic intelligence is the shift from AI that responds to AI that executes — with memory, policies, verification, and audit trails."
       >
         <p className="fine">Foundry Notes · Archive · Publication date not recorded</p>
+        <p className="fine">
+          <Link href="/company#leadership">Published by Dominus Foundry LLC</Link>
+        </p>
       </PageHero>
       <section className="section tight">
         <div className="wrap">

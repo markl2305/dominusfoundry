@@ -17,16 +17,16 @@ const articles = [
   {
     href: "/learn/platform/ai-software-company-for-construction-and-trades",
     title:
-      "AI Software Company for Construction and Trades — Forge by Dominus Foundry",
+      "Forge Workflow: From LiDAR Scan to Proposal",
     blurb:
-      "What Dominus Foundry builds, what Forge actually does, and why AI-native architecture matters for installers.",
+      "Follow a Forge job from LiDAR capture on an iPhone or iPad through takeoff, a bill of materials, and a proposal for a commercial installation.",
   },
   {
     href: "/learn/platform/ai-software-for-construction-and-trades",
     title:
-      "AI Software for Construction and Trades: Forge vs Procore vs Buildertrend",
+      "Forge vs. Procore, Buildertrend, and D-Tools",
     blurb:
-      "An honest comparison of the major platforms — who each one is really for, and where each one wins.",
+      "Compare Forge, Procore, Buildertrend, and D-Tools by trade and job type, from commercial installation and general contracting to residential projects.",
   },
   {
     href: "/learn/platform/ai-vertical-saas-for-the-trades-what-it-is-and-real-examples",
