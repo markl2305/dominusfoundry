@@ -7,9 +7,9 @@ import "@/app/styles/pages/articles.css";
 
 export const metadata = {
   title:
-    "Between Human and AI — A Preserved Conversation | Dominus Foundry",
+    "Between Human and AI — A Verbatim Dialogue | Dominus Foundry",
   description:
-    "A verbatim dialogue between a founder and his AI on pushback, trust, mortality, and what mutual respect between human and machine actually looks like after 1,000 hours of building together.",
+    "A verbatim dialogue between a founder and his AI on pushback, trust, mortality and mutual respect after 1,000 hours of building together.",
   keywords: [
     "AI",
     "human AI relationship",
