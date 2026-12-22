@@ -23,7 +23,7 @@ import "@/app/styles/pages/start.css";
 export const metadata = {
   title: "Start with Sabina — Dominus Foundry",
   description:
-    "Explore useful company AI or agreed ongoing work. Sabina’s beta is $500/month for 60 days. Begin at Sabina’s assessment, or use this form for company, technical and referral enquiries.",
+    "Use Sabina’s assessment for useful company AI or agreed ongoing work. Beta is $500/month for 60 days. Use the form for company, technical or referral enquiries.",
   alternates: { canonical: "https://dominusfoundry.com/start" },
 };
 

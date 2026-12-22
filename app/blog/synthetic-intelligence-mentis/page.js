@@ -8,7 +8,7 @@ import "@/app/styles/pages/articles.css";
 export const metadata = {
   title: "Synthetic Intelligence: From Answers to Accountable Action",
   description:
-    "Synthetic intelligence is the shift from AI that responds to AI that executes—with memory, policies, verification, and audit trails. Here’s what’s coming and how Mentis fits.",
+    "Synthetic intelligence shifts AI from responding to executing with memory, policies, verification and audit trails. See what’s ahead and how Mentis fits.",
   alternates: { canonical: "https://dominusfoundry.com/blog/synthetic-intelligence-mentis" },
 };
 

@@ -7,7 +7,7 @@ import "@/app/styles/pages/articles.css";
 
 export const metadata = {
   title:
-    "The Case for Constitutional Synthetic Intelligence | Dominus Foundry",
+    "The Case for Constitutional Synthetic Intelligence",
   description:
     "The AI industry is racing toward capability. Almost no one is racing toward accountability. What if we built the governance layer first?",
   keywords: [

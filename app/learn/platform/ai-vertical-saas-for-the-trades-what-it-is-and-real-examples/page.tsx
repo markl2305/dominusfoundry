@@ -6,9 +6,9 @@ import "@/app/styles/pages/qp-b.css";
 import "@/app/styles/pages/articles.css";
 
 export const metadata = {
-  title: "AI Vertical SaaS for the Trades: What It Is and Real Examples",
+  title: "AI Vertical SaaS for the Trades — A Guide and Real Examples",
   description:
-    "A practical guide to AI-powered vertical SaaS platforms serving commercial installation contractors. Learn what distinguishes true vertical SaaS from horizontal CRMs, which platforms serve which trades, and how to evaluate a platform before committing.",
+    "For commercial installation contractors, compare AI-powered vertical SaaS with horizontal CRMs, see which trades platforms serve and learn how to evaluate them.",
   alternates: {
     canonical:
       "https://dominusfoundry.com/learn/platform/ai-vertical-saas-for-the-trades-what-it-is-and-real-examples",
