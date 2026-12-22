@@ -279,7 +279,8 @@ export default function RootLayout({
               ],
               // ⛔ hiresabina.ai is NOT in sameAs (kimi #7, round 3). sameAs
               // asserts IDENTITY — pages about the same entity, which is why
-              // LinkedIn and YouTube belong. A product's marketing site is not
+              // LinkedIn belongs. (The YouTube handle once listed here answered 404 on 2026-12-21; add a channel
+              // only once its URL loads.) A product's marketing site is not
               // identity-equivalent to the company that makes it, and answer
               // engines do read sameAs that way. It was added in round 1 and is
               // struck. ⛔ Do not re-add it; the company→Sabina relation lives
@@ -290,7 +291,6 @@ export default function RootLayout({
               sameAs: [
                 "https://dominusfoundry.com",
                 "https://www.linkedin.com/company/dominus-foundry",
-                "https://www.youtube.com/@Forge-DF",
               ],
             }),
           }}
@@ -308,15 +308,6 @@ export default function RootLayout({
               // Was an inline anonymous Organization — a THIRD company node
               // on the same page as the first. Now a reference.
               publisher: { "@id": "https://dominusfoundry.com/#organization" },
-              potentialAction: {
-                "@type": "SearchAction",
-                target: {
-                  "@type": "EntryPoint",
-                  urlTemplate:
-                    "https://dominusfoundry.com/blog?q={search_term_string}",
-                },
-                "query-input": "required name=search_term_string",
-              },
             }),
           }}
         />
