@@ -3,7 +3,7 @@ import SabinaContent from '@/components/foundry/SabinaContent'
 
 export const metadata: Metadata = {
   title: "Sabina — Your Company's Own AI",
-  description: "Dominus Foundry sets up and runs Sabina, your managed private AI. Beta is $500/month for 60 days. Your data and authority limit learning, prep and ongoing work.",
+  description: "Dominus Foundry sets up and runs your managed private AI. Sabina’s beta is $500/month for 60 days. Scope her work to your company’s information and authority.",
   alternates: { canonical: 'https://dominusfoundry.com/sabina' },
 }
 
